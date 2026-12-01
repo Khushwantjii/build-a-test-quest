@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build-a-Test Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:#FBF9F4;--card:#FFFFFF;--ink:#131F3C;--soft:#4C5A72;--line:#E2DED4;--navy:#1F3864;--bar:#16274A;
+--teal:#0E7C7B;--tealT:#E3F2F1;--amb:#9A5B00;--gold:#D29A2B;--ambT:#FBF1DE;--vio:#6B45A3;--vioT:#F1EBFA;
+--cor:#C1443A;--corT:#FBEAE8;--grn:#2E7D4F;--grnT:#E4F2EA;--chk:rgba(193,68,58,.24);
+--pc:var(--teal);--pcT:var(--tealT)}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1626;--card:#18213A;--ink:#E9EDF6;--soft:#AEB8CC;--line:#2C3756;--navy:#9DB4E8;
+--teal:#47C1BF;--tealT:#123536;--amb:#E6B254;--ambT:#3A2C12;--vio:#B79BE6;--vioT:#2A2142;--cor:#F08A80;--corT:#3D1E1C;--grn:#6CCB94;--grnT:#16301F;--chk:rgba(240,138,128,.26)}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,3vw,44px)}h3{font-size:22px;font-family:Inter,Arial,sans-serif;font-weight:700;letter-spacing:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:600}
+.btn{background:var(--card);border:1.5px solid var(--line)}
+.btn:hover{border-color:var(--navy)}
+.pri{background:var(--navy);color:var(--bg)}
+.pri:hover{filter:brightness(1.1)}
+.ghost{background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(2vw,14px);background:var(--bar);color:#F4F1EA}
+.brand{font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{flex:none}
+.top button{background:#22365F;color:#F4F1EA;min-height:40px;padding:6px 14px;font-size:16px}
+.top button:hover{background:#2D4577}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:600}
+.teams{display:flex;gap:6px;align-items:center}
+.team{display:flex;align-items:center;gap:6px;background:#22365F;border-radius:12px;padding:3px 4px 3px 12px;font-size:16px}
+.team b{font-size:22px;min-width:28px;text-align:center}
+.team button{min-height:34px;padding:2px 10px;background:#3A5288}
+main{max-width:1480px;margin:0 auto;padding:18px max(2vw,14px) 40px}
+.lvhead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 16px}
+.lvnum{font-family:'Source Serif 4',Georgia,serif;font-size:56px;font-weight:700;line-height:.9;color:var(--pc)}
+.lvhead .tag{font-size:15px;font-weight:700;color:var(--pc);margin-bottom:4px}
+.lvhead p{margin:4px 0 0;color:var(--soft);max-width:72ch}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.layout.full{grid-template-columns:minmax(0,1fr)}
+.notes{background:var(--pcT);border-radius:16px;padding:16px 18px;position:sticky;top:80px}
+.notes h3{color:var(--pc);font-size:17px;margin-bottom:6px}
+.notes ul{margin:0;padding-left:20px}.notes li{margin:6px 0;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stack>*+*{margin-top:16px}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.muted{color:var(--soft)}.small{font-size:15px}
+.big{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(40px,5vw,72px);font-weight:700;line-height:1}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.ok{background:var(--grnT);color:var(--grn)}.bad{background:var(--corT);color:var(--cor)}.mid{background:var(--ambT);color:var(--amb)}.info{background:var(--vioT);color:var(--vio)}
+.hl{font-weight:700;color:var(--pc);text-decoration:underline;text-underline-offset:3px}
+.warn{background:var(--corT);border-radius:14px;padding:12px 16px;color:var(--ink)}
+.good{background:var(--grnT);border-radius:14px;padding:12px 16px}
+.items{display:flex;flex-wrap:wrap;gap:8px}
+.it{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:48px;padding:6px 14px;font-weight:700}
+.it.sel{border-color:var(--pc);background:var(--pcT)}
+.it.on{background:var(--pc);color:var(--bg);border-color:var(--pc)}
+.it.ko{opacity:.45;text-decoration:line-through}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:16px}
+th{font-size:14px;color:var(--soft);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+svg text{font-family:Inter,Arial,sans-serif}
+.fig svg{width:100%;height:auto;display:block}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0;font-weight:500}
+.opt.on{border-color:var(--pc);background:var(--pcT);font-weight:700}
+.fb{font-size:16px;margin-top:6px}
+.map{display:grid;gap:18px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.node{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:200px;min-height:120px;text-align:left;border-radius:16px;padding:14px;background:var(--card);border:2px solid var(--line)}
+.node .k{font-family:'Source Serif 4',Georgia,serif;font-size:34px;font-weight:700;line-height:1}
+.node.done{background:var(--pcT);border-color:var(--pc)}
+.node small{color:var(--soft);font-weight:500}
+.ribbon{border-radius:18px;padding:16px 20px;color:#fff}
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:#E2DED4;color:#131F3C;transition:background .4s,transform .4s}
+.av.u{background:#2E7D4F;color:#fff}.av.l{background:#C1443A;color:#fff}
+.avs{display:flex;flex-wrap:wrap;gap:8px}
+.bubble{animation:pop .5s cubic-bezier(.2,.9,.2,1.2) both}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.bars .r{display:grid;grid-template-columns:70px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:5px 0}
+.bars .t{height:26px;background:var(--line);border-radius:8px;overflow:hidden}
+.bars .f{height:100%;border-radius:8px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bars .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.modal{position:fixed;inset:0;background:rgba(10,16,30,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow:auto}
+.sheet{background:var(--bg);border-radius:20px;max-width:1000px;width:100%;padding:24px}
+pre{background:#101827;color:#E6EDF7;border-radius:12px;padding:14px;font-size:13px;max-height:320px;overflow:auto;white-space:pre}
+textarea,input[type=text],input[type=url]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--pc);height:36px}
+.paper{background:#fff;color:#131F3C;border-radius:8px;padding:clamp(18px,4vw,56px);box-shadow:0 2px 18px rgba(0,0,0,.12);max-width:900px;margin:0 auto}
+.paper h1{font-size:34px;color:#1F3864}.paper h2{font-size:24px;color:#1F3864;margin-top:26px}
+.paper table th{color:#4C5A72}.paper td,.paper th{border-color:#E2DED4}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--bar);color:#fff;padding:12px 20px;border-radius:14px;z-index:70;font-weight:600;max-width:90vw}
+.keypanel{background:var(--ambT);border:2px dashed var(--gold);border-radius:16px;padding:14px 18px;margin-bottom:16px}
+.cellgrid{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:8px}
+.cell{min-height:92px;border:2px dashed var(--line);border-radius:14px;padding:8px;background:var(--card);text-align:left;font-weight:500;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.cell.tgt{border-color:var(--pc)}
+.cell b{font-size:14px;color:var(--soft)}
+.mini{font-size:13px;padding:2px 8px;border-radius:8px;background:var(--pcT);font-weight:700}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.notes{position:static}}
+@media (max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}.cellgrid{grid-template-columns:minmax(0,1fr)}.node{width:100%}.lvnum{font-size:40px}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.top,.foot,.notes,.noprint,.keypanel,.toast,#modal{display:none!important}body{background:#fff}.paper{box-shadow:none;padding:0;max-width:none}body.pm .lvhead{display:none!important}body.pm .layout{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="22" height="28" rx="4" fill="#FBF9F4"/><circle cx="12" cy="13" r="2" fill="#16274A"/><circle cx="20" cy="13" r="2" fill="#16274A"/><path d="M11 19q5 4 10 0" stroke="#16274A" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="25" cy="24" r="6" fill="none" stroke="#D29A2B" stroke-width="3"/><path d="M29 28l4 4" stroke="#D29A2B" stroke-width="3" stroke-linecap="round"/></svg>Build-a-Test Quest</div>
+  <button data-a="map">Level map</button>
+  <button id="srcChip" data-a="src">Demo class</button>
+  <div class="teams"><div class="team">Left <b id="tL">0</b><button data-a="team" data-t="L" aria-label="Point to left team">+1</button></div><div class="team">Right <b id="tR">0</b><button data-a="team" data-t="R" aria-label="Point to right team">+1</button></div></div>
+  <button data-a="key" id="keyBtn">Teacher key</button>
+  <button data-a="setup">Setup</button>
+</header>
+<main id="app"></main>
+<canvas id="fx"></canvas>
+<div id="modal"></div>
+<script>
+{
+/* ================= DATA ================= */
+const ITEMS=[
+{id:'R1',sec:'R',cell:'num',stem:'Complete the series: 2, 4, 6, 8, ?',o:['9','10','12','16'],k:'B',pl:'easy',a:1,b:-3.2,c:.2,w:[1,1,1]},
+{id:'R2',sec:'R',cell:'num',stem:'Complete the series: 5, 8, 12, 17, 23, ?',o:['28','29','30','31'],k:'C',a:1.3,b:-.4,c:.2,w:[1,2,2]},
+{id:'R3',sec:'R',cell:'num',stem:'Complete the series: 1, 4, 27, 256, ?',o:['625','1024','3125','1296'],k:'C',pl:'hard',a:1.2,b:3.2,c:.03,w:[2,2,1.5]},
+{id:'R4',sec:'R',cell:'ana',stem:'Thermometer is to temperature as odometer is to ?',o:['Speed','Distance','Fuel','Time'],k:'B',a:1.4,b:.1,c:.15,w:[4,1,1]},
+{id:'R5',sec:'R',cell:'ana',stem:'Fish is to school as wolf is to ?',o:['Pack','Herd','Flock','Swarm'],k:'A',a:1.1,b:-.6,c:.2,w:[2,1.5,1]},
+{id:'R6',sec:'R',cell:'log',stem:'Which is the odd one out? Car, bicycle, boat, bus',o:['Car','Bicycle','Boat','Bus'],k:'C',pl:'ambig'},
+{id:'R7',sec:'R',cell:'log',stem:'All roses are flowers. Some flowers fade quickly. Which conclusion follows?',o:['All roses fade quickly','Some roses fade quickly','No rose fades quickly','None of these necessarily follows'],k:'D',a:1.5,b:.5,c:.2,w:[1,4,1]},
+{id:'R8',sec:'R',cell:'ana',stem:'If CAT is written as DBU, how is DOG written?',o:['EPH','EPI','FQH','CNF'],k:'A',a:1.2,b:-.8,c:.2,w:[2,1,1]},
+{id:'K1',sec:'K',cell:'mem',stem:'Miller’s “magical number seven, plus or minus two” describes:',o:['Short-term memory capacity','The number of personality traits','The stages of sleep','Sharma ji’s son’s rank in class'],k:'A',pl:'dead',a:1.2,b:-.9,c:.15,w:[2,1,0]},
+{id:'K2',sec:'K',cell:'hist',stem:'Who proposed the two-factor theory of intelligence?',o:['Spearman','Thurstone','Gardner','Sternberg'],k:'B',tk:'A',pl:'miskey',a:1.6,b:0,c:.15,w:[6,1,1]},
+{id:'K3',sec:'K',cell:'hist',stem:'Wundt set up the first psychology laboratory, in Leipzig, in:',o:['1859','1879','1890','1905'],k:'B',a:1.1,b:-.4,c:.2,w:[1.5,1.5,1]},
+{id:'K4',sec:'K',cell:'mem',stem:'Ebbinghaus’s forgetting curve shows that forgetting is:',o:['Steady and slow','Fastest soon after learning','Fastest after a week','Absent for meaningful material'],k:'B',a:1.2,b:0,c:.2,w:[2,1,1]},
+{id:'K5',sec:'K',cell:'ass',stem:'A test that gives the same results on repeated use is:',o:['Valid','Reliable','Standardised','Objective'],k:'B',a:1.3,b:-1,c:.2,w:[3,1,1]},
+{id:'K6',sec:'K',cell:'ass',stem:'Raven’s Progressive Matrices is mainly:',o:['A verbal test','A non-verbal test','A projective test','A personality inventory'],k:'B',a:1,b:-.3,c:.2,w:[1,2,1]},
+{id:'K7',sec:'K',cell:'mem',stem:'The Zeigarnik effect is better memory for:',o:['Completed tasks','Interrupted tasks','Emotional words','The first items in a list'],k:'B',a:1.4,b:.4,c:.2,w:[3,1,2]},
+{id:'K8',sec:'K',cell:'ass',stem:'In a normal distribution, about what percentage of scores lie within one SD of the mean?',o:['50%','68%','95%','99.7%'],k:'B',a:1.3,b:.3,c:.2,w:[1,3,1]}];
+const L4=['A','B','C','D'];
+const CELLS={R:[['num','Number series'],['ana','Analogies & coding'],['log','Classification & logic']],K:[['hist','Pioneers & history'],['mem','Memory & cognition'],['ass','Assessment & statistics']]};
+const SECN={R:'Reasoning',K:'Psychology know-how'};
+const PLANQ=[['What will the test measure?',[['General intelligence','Too broad for ten items. A short test can’t cover everything “intelligence” means.'],['Reasoning and psychology know-how','Specific, and both parts can be measured with right-or-wrong items.',1],['Personality','Personality has no right answers, so difficulty and discrimination wouldn’t apply.']]],
+['Who is it for?',[['School children','Our items assume graduate-level knowledge.'],['M.A. Psychology students','Matches the content and the people who will try it out.',1],['Anyone','No test works for everyone: the target group decides the item level.']]],
+['What decision will it support?',[['Selecting students for jobs','Far too high-stakes for a class-made test with a small norm group.'],['Practice in test construction','Honest about what this test can and can’t be used for.',1],['Clinical diagnosis','A diagnosis needs extensive validity evidence we won’t have.']]],
+['What format?',[['Essay answers','Needs subjective scoring, which hurts objectivity.'],['4-option MCQ, 1 mark each, 20 minutes','Objective scoring, quick to try out, and ready for item analysis.',1],['True / False','A coin gets 50% right, so guessing swamps the scores.']]]];
+const PLANT={easy:'Too easy: nearly everyone gets it, so it tells you nothing.',hard:'Too hard: n^n series (1¹, 2², 3³, 4⁴, 5⁵ = 3125). Almost nobody gets it.',ambig:'Ambiguous: “boat” (travels on water) and “bicycle” (no engine) are both defensible. Low discrimination.',dead:'Dead distractor: option D (“Sharma ji’s son”) attracts nobody, so it is really a 3-option item.',miskey:'Wrong answer key: the correct answer is A (Spearman), but the key says B. Strong students get marked wrong, so D comes out negative. Fix the key in Level 7.'};
+
+/* ================= STATE ================= */
+const DEF={v:1,lv:-1,source:'demo',classResp:[],csvUrl:'',formUrl:'',keyFix:{},plan:{},name:'PsyQ',bp:{},clinic:{},pred:{},pct:27,dec:{},final:null,check:{},instr:'',normSrc:'demo',teams:{L:0,R:0},done:{},sel:{},savedAt:0,lastFetch:''};
+let S=JSON.parse(JSON.stringify(DEF));
+const LKEY='btq-session-v1';
+const cleanName=v=>String(v||'').replace(/[^\w\- ]/g,'').trim().slice(0,24)||'PsyQ';
+try{const t=localStorage.getItem(LKEY);if(t)S=Object.assign(S,JSON.parse(t));S.name=cleanName(S.name)}catch(e){}
+let showKey=false,DEMO=null,cache={},auto=null,busy=false;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=x=>{if(x==null||isNaN(x))return'–';const t=Math.abs(x).toFixed(2);return(x<0&&+t>0?'−':'')+t.replace(/^0/,'')};
+const f1=x=>(x==null||isNaN(x))?'–':x.toFixed(1);
+function save(){S.savedAt=Date.now();try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
+function toast(m){document.querySelectorAll('.toast').forEach(t=>t.remove());const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+
+/* ================= DEMO CLASS ================= */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function genDemo(){const r=rng(20261202),nz=()=>{let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};const out=[];
+for(let i=0;i<120;i++){const z1=nz(),z2=nz(),tr=z1,tk=.5*z1+.866*z2,g=(tr+tk)/Math.sqrt(3);
+const ans=ITEMS.map(it=>{const th=it.sec==='R'?tr:tk;
+ if(it.pl==='ambig'){const pc=Math.min(.75,Math.max(.2,.42+.04*th)),u=r();return u<pc?'C':u<pc+.4?'B':u<pc+.48?'A':'D'}
+ const tk2=it.tk||it.k,p=it.c+(1-it.c)/(1+Math.exp(-1.7*it.a*(th-it.b)));if(r()<p)return tk2;
+ const wrong=L4.filter(l=>l!==tk2);const tot=it.w.reduce((s,x)=>s+x,0);let u=r()*tot;for(let j=0;j<3;j++){u-=it.w[j];if(u<=0)return wrong[j]}return wrong[0]});
+const rating=Math.max(1,Math.min(10,Math.round(5.5+1.7*(.5*g+.866*nz()))));
+out.push({id:'D'+(i+1),nick:'S'+String(i+1).padStart(3,'0'),ans,rating})}return out}
+DEMO=genDemo();
+const resp=()=>S.source==='class'&&S.classResp.length?S.classResp:DEMO;
+const keys=()=>ITEMS.map((it,j)=>S.keyFix[j]||it.k);
+const ALL=ITEMS.map((_,j)=>j);
+
+/* ================= STATS ================= */
+const mean=a=>a.reduce((s,x)=>s+x,0)/(a.length||1);
+const sdv=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
+function cor(x,y){const mx=mean(x),my=mean(y);let n=0,a=0,b=0;for(let i=0;i<x.length;i++){n+=(x[i]-mx)*(y[i]-my);a+=(x[i]-mx)**2;b+=(y[i]-my)**2}return a&&b?n/Math.sqrt(a*b):NaN}
+function analyse(R,idx,pct){const K=keys(),ck=JSON.stringify([R.length,R[0]&&R[0].id,R.length&&R[R.length-1].id,idx,pct,K,S.source]);if(cache[ck])return cache[ck];
+const n=R.length,X=R.map(r=>ITEMS.map((it,j)=>r.ans[j]===K[j]?1:0)),tot=X.map(row=>idx.reduce((s,j)=>s+row[j],0));
+const ord=[...Array(n).keys()].sort((a,b)=>tot[b]-tot[a]||a-b),g=Math.max(1,Math.round(pct/100*n)),up=ord.slice(0,g),lo=ord.slice(n-g),h=Math.floor(n/2),uh=ord.slice(0,h),lh=ord.slice(n-h);
+const asc=[...ord].reverse(),q=[0,1,2,3,4].map(k=>asc.slice(Math.round(k*n/5),Math.round((k+1)*n/5)));
+const it=ITEMS.map((itm,j)=>{const col=X.map(r=>r[j]),p=mean(col),U=up.reduce((s,i)=>s+col[i],0),L=lo.reduce((s,i)=>s+col[i],0);
+ const U2=uh.reduce((s,i)=>s+col[i],0),L2=lh.reduce((s,i)=>s+col[i],0),inT=idx.includes(j);
+ const a=U,b=g-U,c=L,d=g-L,den=Math.sqrt((a+b)*(c+d)*(a+c)*(b+d));
+ const opt={},ou={},ol={};L4.forEach(l=>{opt[l]=0;ou[l]=0;ol[l]=0});R.forEach((r,i)=>{const l=r.ans[j];if(opt[l]!=null)opt[l]++});up.forEach(i=>{const l=R[i].ans[j];if(ou[l]!=null)ou[l]++});lo.forEach(i=>{const l=R[i].ans[j];if(ol[l]!=null)ol[l]++});
+ return{j,p,U,L,D:(U-L)/g,D50:h?(U2-L2)/h:NaN,rpb:cor(col,tot),rpbc:cor(col,inT?tot.map((t,i)=>t-col[i]):tot),phi:den?(a*d-b*c)/den:NaN,icc:q.map(gr=>gr.length?mean(gr.map(i=>col[i])):NaN),opt,ou,ol}});
+const k=idx.length,vt=sdv(tot)**2,spq=idx.reduce((s,j)=>s+it[j].p*(1-it[j].p),0);
+const odd=idx.filter((_,i)=>i%2===0),even=idx.filter((_,i)=>i%2===1),ot=X.map(r=>odd.reduce((s,j)=>s+r[j],0)),et=X.map(r=>even.reduce((s,j)=>s+r[j],0)),rh=cor(ot,et);
+const rI=idx.filter(j=>ITEMS[j].sec==='R'),kI=idx.filter(j=>ITEMS[j].sec==='K');
+const res={n,X,tot,ord,g,up,lo,it,k,mean:mean(tot),sd:sdv(tot),kr20:k>1&&vt?k/(k-1)*(1-spq/vt):NaN,rh,sb:2*rh/(1+rh),
+ rT:X.map(r=>rI.reduce((s,j)=>s+r[j],0)),kT:X.map(r=>kI.reduce((s,j)=>s+r[j],0)),rating:R.map(r=>r.rating)};
+cache={};cache[ck]=res;return res}
+function deadOpt(a,j){const t=ITEMS[j],K=keys()[j];return L4.filter(l=>l!==K&&a.it[j].opt[l]<=Math.max(0,Math.floor(a.n*.02)))}
+function danger(a,j){const K=keys()[j];return L4.filter(l=>l!==K&&a.it[j].ou[l]>a.it[j].ol[l]&&a.it[j].ou[l]>=2)}
+function suggest(a,j){const s=a.it[j];if(s.D<0)return['check','Check the key'];if((s.p>.9||s.p<.15)&&s.D<.4)return['drop',s.p>.9?'Too easy':'Too hard'];if(s.D<.2)return['drop','Weak discrimination'];if(s.D<.3)return['revise','Marginal: revise'];if(deadOpt(a,j).length)return['revise','Fix dead distractor'];return['keep','Good item']}
+const band=D=>D<0?['Check key','bad','var(--cor)']:D<.2?['Poor','bad','var(--cor)']:D<.3?['Marginal','mid','var(--gold)']:D<.4?['Good','ok','var(--grn)']:['Very good','ok','var(--grn)'];
+const zone=p=>p<.2?['Very hard','var(--cor)']:p>.8?['Very easy','var(--teal)']:['Usable','var(--gold)'];
+function decided(){const a=analyse(resp(),ALL,S.pct);return ALL.filter(j=>['keep','revise'].includes(S.dec[j]||suggest(a,j)[0]))}
+const finalIdx=()=>{if(S.final&&S.final.length>=3)return S.final;const d=decided();return d.length>=3?d:ALL};
+
+/* ================= CSV IMPORT ================= */
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f.length||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+function importCSV(text){const rows=parseCSV(text);if(rows.length<2)throw new Error('No responses found in that file yet.');const h=rows[0],qcol={};let nc=-1,rc=-1;
+h.forEach((x,i)=>{const m=x.match(/^\s*Q\s*(\d+)\b/i);if(m&&+m[1]>=1&&+m[1]<=16)qcol[+m[1]-1]=i;else if(nc<0&&/nick|name/i.test(x))nc=i;else if(rc<0&&/rating|rate yourself|self/i.test(x))rc=i});
+if(Object.keys(qcol).length<16)throw new Error('Found '+Object.keys(qcol).length+' of 16 question columns. Make sure the responses tab is the first tab and the questions start with Q1., Q2. …');
+const out=rows.slice(1).map((r,i)=>({id:'C'+(i+1),nick:(nc>=0?r[nc]:'')||('#'+(i+1)),ans:ITEMS.map((it,j)=>{const v=(r[qcol[j]]||'').trim(),m=v.match(/^([A-D])[\.\)]/i);if(m)return m[1].toUpperCase();const k=it.o.findIndex(o=>o.toLowerCase()===v.toLowerCase());return k>=0?L4[k]:''}),rating:rc>=0?Math.max(1,Math.min(10,parseInt(r[rc])||5)):5}));
+return out}
+function useCSV(text,src,quiet){const r=importCSV(text);const changed=r.length!==S.classResp.length||JSON.stringify(r)!==JSON.stringify(S.classResp);S.classResp=r;S.source='class';S.lastFetch=new Date().toLocaleString()+' · '+src;cache={};save();render();if(!quiet||changed)toast(r.length+' responses loaded from '+src);return r.length}
+async function fetchResponses(quiet){
+ if(!S.csvUrl){if(!quiet)toast('Add the published CSV link in Setup first.');return}
+ try{const u=S.csvUrl+(S.csvUrl.includes('?')?'&':'?')+'nocache='+Date.now();const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();if(/^\s*<(!doctype|html)/i.test(t))throw new Error('that link gave a web page, not a CSV file');return useCSV(t,'published sheet',quiet)}
+ catch(e){if(!quiet)toast('Could not read the published sheet ('+e.message+'). Download it as CSV and use Upload instead.')}}
+
+/* ================= CHART HELPERS ================= */
+function scatter(xs,ys,o){const W=1000,H=o.h||560,m={l:84,r:24,t:40,b:72},xr=o.xr,yr=o.yr,X=v=>m.l+(v-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r),Y=v=>H-m.b-(v-yr[0])/(yr[1]-yr[0])*(H-m.t-m.b);let s='';
+(o.bands||[]).forEach(b=>s+=`<rect x="${m.l}" y="${Y(b[1])}" width="${W-m.l-m.r}" height="${Y(b[0])-Y(b[1])}" fill="${b[2]}"/>`);
+(o.vl||[]).forEach(v=>s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--soft)" stroke-dasharray="8 7" stroke-width="2"/>`);
+s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="2"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="2"/>`;
+(o.xt||[]).forEach(v=>s+=`<text x="${X(v)}" y="${H-m.b+30}" text-anchor="middle" font-size="26" fill="var(--soft)">${o.xf?o.xf(v):v}</text>`);
+(o.yt||[]).forEach(v=>s+=`<text x="${m.l-12}" y="${Y(v)+7}" text-anchor="end" font-size="26" fill="var(--soft)">${o.yf?o.yf(v):v}</text>`);
+s+=`<text x="${(W+m.l)/2}" y="${H-8}" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">${o.xl}</text><text x="${m.l}" y="${m.t-6}" font-size="26" font-weight="700" fill="var(--ink)">${o.yl}</text>`;
+xs.forEach((x,i)=>{const lab=o.labels?o.labels[i]:'';s+=`<g><circle cx="${X(x)}" cy="${Y(ys[i])}" r="${lab?24:10}" fill="${o.col?o.col(i):'var(--vio)'}" fill-opacity="${lab?1:.65}" stroke="var(--card)" stroke-width="2"/>${lab?`<text x="${X(x)}" y="${Y(ys[i])+6}" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">${esc(lab)}</text>`:''}</g>`});
+if(o.line)s+=o.line(X,Y);return`<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.alt||'chart')}">${s}</svg></div>`}
+function hist(tot,k,o={}){const W=1000,H=o.h||380,m={l:50,r:20,t:20,b:62},fr=Array(k+1).fill(0);tot.forEach(t=>fr[t]++);const mx=Math.max(...fr,1),bw=(W-m.l-m.r)/(k+1);let s='';
+fr.forEach((f,x)=>{const h=(H-m.t-m.b)*f/mx;s+=`<rect x="${m.l+x*bw+3}" y="${H-m.b-h}" width="${bw-6}" height="${h}" rx="5" fill="${o.hi===x?'var(--gold)':(o.col||'var(--vio)')}" fill-opacity="${o.hi===x?1:.8}"/><text x="${m.l+x*bw+bw/2}" y="${H-m.b+28}" text-anchor="middle" font-size="24" fill="var(--soft)">${x}</text>`});
+if(o.curve&&tot.length>2){const mu=mean(tot),sd=sdv(tot)||1;let d='';for(let i=0;i<=100;i++){const x=-0.5+i*(k+1)/100,y=tot.length*Math.exp(-((x-mu)**2)/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI));d+=(i?'L':'M')+(m.l+(x+.5)*bw).toFixed(1)+' '+(H-m.b-(H-m.t-m.b)*y/mx).toFixed(1)}s+=`<path d="${d}" fill="none" stroke="var(--navy)" stroke-width="4"/>`}
+s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="2"/><text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">Total score</text>`;return`<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Histogram of total scores">${s}</svg></div>`}
+function gauge(v,label){const a=isNaN(v)?0:Math.max(0,Math.min(1,v)),ang=Math.PI*(1-a),x=150+110*Math.cos(ang),y=150-110*Math.sin(ang),col=a>=.7?'var(--grn)':a>=.5?'var(--gold)':'var(--cor)';
+return`<svg viewBox="0 0 300 190" style="width:100%;max-width:300px" role="img" aria-label="${esc(label)} ${f2(v)}"><path d="M40 150 A110 110 0 0 1 260 150" fill="none" stroke="var(--line)" stroke-width="26" stroke-linecap="round"/><path d="M40 150 A110 110 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="26" stroke-linecap="round"/><text x="150" y="140" text-anchor="middle" font-size="52" font-weight="700" fill="var(--ink)" font-family="Source Serif 4,Georgia,serif">${f2(v)}</text><text x="150" y="180" text-anchor="middle" font-size="18" fill="var(--soft)">${esc(label)}</text></svg>`}
+const itemChips=(act,selJ,opts={})=>`<div class="items">${ITEMS.map((it,j)=>`<button class="it ${selJ===j?'on':''} ${opts.dim&&opts.dim(j)?'ko':''}" data-a="${act}" data-j="${j}">${it.id}</button>`).join('')}</div>`;
+const smallN=()=>resp().length<50?`<p class="warn small"><b>Small sample (n = ${resp().length}).</b> With fewer than about 50 people, these statistics jump around a lot. Compare with the demo class to see the stable pattern.</p>`:'';
+const src=()=>S.source==='class'&&S.classResp.length?`our class (n = ${S.classResp.length})`:'the demo class (simulated, n = 120)';
+
+/* ================= LEVELS ================= */
+const LV=[];
+const L=(cls,id,title,tag,intro,notes,body)=>LV.push({cls,id,title,tag,intro,notes,body});
+L('A','mission','Mission briefing','Class A · Planning and tryout','Today we are psychometricians. We will turn 16 rough draft items into a polished 10-item test, then give it norms and a manual.',
+['Read the mission aloud. Split the room into Left and Right teams for prediction points.','Hint that some of the 16 items are broken on purpose. Nobody knows which, yet.','Each class covers one row of the map: A planning, B item analysis, C standardisation.'],()=>`
+<div class="ribbon" style="background:linear-gradient(135deg,#16274A,#24407A)"><h2 style="color:#fff">Mission: build the ${esc(S.name)}-10</h2><p style="font-size:20px;max-width:70ch;margin:10px 0 0;color:#DDE5F3">A short test of <b>reasoning</b> and <b>psychology know-how</b> for M.A. students. We start with a 16-item draft, try it out on ourselves, let the statistics expose the weak items, and finish with a standardised test, a norm table and a manual.</p></div>
+<div class="grid3" style="margin-top:16px">
+<div class="card"><span class="pill" style="background:var(--tealT);color:var(--teal)">Class A</span><h3 style="margin-top:8px">Plan and try out</h3><p class="muted">Decide what we measure, draw the blueprint, fix badly written items, and take the draft test.</p></div>
+<div class="card"><span class="pill" style="background:var(--ambT);color:var(--amb)">Class B</span><h3 style="margin-top:8px">Item analysis</h3><p class="muted">Difficulty, discrimination five ways, distractors, and the keep / revise / drop decisions.</p></div>
+<div class="card"><span class="pill" style="background:var(--vioT);color:var(--vio)">Class C</span><h3 style="margin-top:8px">Standardise</h3><p class="muted">Reliability, validity, standard conditions, norms, and the finished test manual.</p></div></div>
+<div class="card" style="margin-top:16px"><h3>Rules of the game</h3><ul style="margin:8px 0 0"><li>Teams <b>predict</b> before every reveal. Correct predictions earn points (use the +1 buttons at the top).</li><li>Somewhere in our draft are items that are <b>broken on purpose</b>. The statistics will find them.</li><li>We decide <b>together</b>. The tool suggests; the class decides.</li></ul></div>`);
+L('A','plan','Conceptualise the test','Step 1 · Conceptualisation','Four decisions come before a single item is written. Tap the class’s choice for each.',
+['Let the class argue each choice before tapping. Wrong answers are useful: the feedback explains why.','These choices are written into the test manual in Level 15.','Name the test if the class wants something better than PsyQ.'],()=>{
+const Q=PLANQ;
+return`<div class="grid2">${Q.map((q,i)=>`<div class="card"><h3>${i+1}. ${q[0]}</h3>${q[1].map((o,k)=>`<button class="opt ${S.plan[i]===k?'on':''}" data-a="plan" data-i="${i}" data-k="${k}">${o[0]}</button>`).join('')}${S.plan[i]!=null?`<p class="fb ${q[1][S.plan[i]][2]?'good':'warn'}">${q[1][S.plan[i]][2]?'<b>Good choice.</b> ':'<b>Think again.</b> '}${q[1][S.plan[i]][1]}</p>`:''}</div>`).join('')}</div>
+<div class="card" style="margin-top:16px"><h3>Name of our test</h3><div class="row" style="margin-top:8px"><input type="text" id="tname" value="${esc(S.name)}" maxlength="24" style="max-width:320px" aria-label="Test name"><button class="btn" data-a="rename">Save name</button></div></div>`});
+L('A','blueprint','Draw the blueprint','Step 2 · Table of specifications','Every draft item belongs to a cell. Tap an item, then tap the cell it belongs to.',
+['Content validity is designed here, not checked afterwards.','Plan: 16 draft items, aiming for a final 10 with 5 reasoning and 5 know-how.','Ask: which cell is thin? What happens to coverage if we drop items later?'],()=>{
+const sel=S.sel.bp,placed=Object.keys(S.bp).length,right=Object.entries(S.bp).filter(([j,c])=>ITEMS[j].cell===c).length;
+return`<div class="card"><div class="row" style="justify-content:space-between"><h3>Draft items</h3><span class="muted small">${placed}/16 placed · ${right} correct</span></div>
+<div class="items" style="margin-top:8px">${ITEMS.map((it,j)=>S.bp[j]?'':`<button class="it ${sel===j?'sel':''}" data-a="bpsel" data-j="${j}" title="${esc(it.stem)}">${it.id} · ${esc(it.stem.slice(0,34))}${it.stem.length>34?'…':''}</button>`).join('')||'<span class="muted">All placed.</span>'}</div>
+${sel!=null?`<p class="small" style="margin:10px 0 0"><b>${ITEMS[sel].id}:</b> ${esc(ITEMS[sel].stem)}</p>`:''}</div>
+<div class="card" style="margin-top:16px"><div class="cellgrid">${['R','K'].map(sc=>`<div class="cell" style="background:var(--pcT);border-style:solid"><b>${SECN[sc]}</b><span class="small">draft ${ITEMS.filter(i=>i.sec===sc).length} · final target 5</span></div>${CELLS[sc].map(([c,n])=>`<button class="cell ${sel!=null?'tgt':''}" data-a="bpcell" data-c="${c}"><b>${n}</b><span class="row" style="gap:4px">${ITEMS.map((it,j)=>S.bp[j]===c?`<span class="mini" style="${it.cell===c?'':'background:var(--corT);color:var(--cor)'}">${it.id}</span>`:'').join('')}</span></button>`).join('')}`).join('')}</div>
+<div class="row" style="margin-top:12px"><button class="btn" data-a="bpauto">Place all for me</button><button class="btn" data-a="bpclear">Clear</button></div></div>`});
+const BAD=[['I feel anxious and eat too much before exams.','dbl','I feel anxious before exams. (Ask about eating in a separate item.)'],['I do not disagree that I am not calm.','neg','I feel calm before exams. (A reverse-keyed item.)'],['Like all sensible students, do you revise every day?','lead','How often do you revise?'],['I experience somatic hyperarousal.','jar','My heart races before an exam.'],['I always never sleep before exams.','abs','I sleep badly the night before an exam.'],['Binet and Simon developed an ___ scale. A. intelligence B. personality C. memory D. reaction-time','cue','Binet and Simon developed a scale of: A. intelligence B. personality C. memory D. reaction time']];
+const FLAW={dbl:'Double-barrelled',neg:'Double negative',lead:'Leading',jar:'Jargon',abs:'Contradiction / absolutes',cue:'Clue in the stem'};
+L('A','clinic','Item clinic','Step 3 · Writing items','Six badly written items. Tap an item, then tap the flaw. Teams take turns.',
+['Read each item aloud and ask the class to answer it. The confusion is the lesson.','The last one is sneaky: the word “an” gives the answer away (only “intelligence” starts with a vowel).','Our 16 draft items were written with these rules, but not perfectly. Item analysis will catch what we missed.'],()=>{const sel=S.sel.cl;
+return`<div class="grid2"><div class="stack">${BAD.map((b,i)=>{const got=S.clinic[i]===b[1];return`<button class="opt ${sel===i?'on':''}" data-a="clsel" data-i="${i}" style="${got?'border-color:var(--grn)':''}"><span class="small muted">Item ${i+1}</span><br>${esc(b[0])}${got?`<br><span class="pill ok">${FLAW[b[1]]}</span> <span class="small">Better: ${esc(b[2])}</span>`:''}</button>`}).join('')}</div>
+<div><div class="card" style="position:sticky;top:80px"><h3>Which flaw?</h3><p class="muted small">${sel!=null?'Item '+(sel+1)+' selected.':'Select an item first.'}</p>${Object.entries(FLAW).map(([k,n])=>`<button class="opt" data-a="clflaw" data-f="${k}">${n}</button>`).join('')}<p class="small muted">${BAD.filter((b,i)=>S.clinic[i]===b[1]).length} of 6 diagnosed</p></div></div></div>`});
+L('A','tryout','Tryout: take the draft test','Steps 4–5 · Pilot and tryout','Everyone takes the 16-item draft on their phone. Watch the responses arrive.',
+['Read the instructions aloud exactly as written: that is standardisation in miniature.','Twenty minutes, no discussion, one answer per question, nickname only.','If the room has no network, switch to the demo class and carry on.'],()=>{const n=S.classResp.length;
+return`<div class="grid2"><div class="card"><h3>Open the test</h3>${S.formUrl?`<p class="big" style="font-size:clamp(26px,3vw,40px);word-break:break-all;margin:12px 0">${esc(S.formUrl.replace(/^https?:\/\//,''))}</p>`:`<p class="muted">Add your Google Form link in Setup to show it here.</p>`}
+<h3 style="margin-top:14px">Instructions to read aloud</h3><p>${esc(S.instr||defInstr())}</p></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3>Responses</h3><span class="pill ${n?'ok':'mid'}">${n?'Our class':'Waiting'}</span></div><p class="big" style="margin:10px 0">${n}</p><p class="muted small">${S.lastFetch?'Last update: '+esc(S.lastFetch):'Not fetched yet'}</p>
+<div class="avs">${S.classResp.slice(-60).map((r,i)=>`<div class="av bubble" style="animation-delay:${Math.min(i,30)*25}ms" title="${esc(r.nick)}">${esc(String(r.nick).slice(0,2).toUpperCase())}</div>`).join('')}</div>
+<div class="row" style="margin-top:14px"><button class="pri" data-a="fetch">Fetch responses</button><button class="btn" data-a="auto">${auto?'Stop auto-refresh':'Auto-refresh every 20 s'}</button><label class="btn" style="display:inline-flex;align-items:center">Upload CSV<input type="file" accept=".csv,text/csv" data-a="upload" hidden></label></div>
+<div class="row" style="margin-top:10px"><button class="btn" data-a="usedemo">Use demo class</button>${n?`<button class="btn" data-a="useclass">Use our class</button>`:''}</div></div></div>`});
+
+L('B','difficulty','Item difficulty','Item analysis · Difficulty index p','Predict first, then reveal. p is the proportion who got the item right.',
+['Ask each team for the hardest and easiest item, and lock in the class prediction.','Remind them: a higher p means an EASIER item.','Items below .20 or above .80 tell us little about who knows more. Look for R1 and R3.'],()=>{const a=analyse(resp(),ALL,S.pct),pr=S.pred,rev=S.sel.drev,hard=a.it.reduce((m,x)=>x.p<m.p?x:m),easy=a.it.reduce((m,x)=>x.p>m.p?x:m),j=S.sel.dj??0,s=a.it[j];
+return`${smallN()}<div class="grid2"><div class="card"><h3>1. Predict the hardest item</h3>${itemChips('predH',pr.h)}<h3 style="margin-top:14px">2. Predict the easiest item</h3>${itemChips('predE',pr.e)}<div class="row" style="margin-top:14px"><button class="pri" data-a="drev">${rev?'Hide results':'Reveal difficulty'}</button></div>
+${rev?`<p class="fb ${pr.h===hard.j?'good':'warn'}">Hardest: <b>${ITEMS[hard.j].id}</b> (p = ${f2(hard.p)}). ${pr.h===hard.j?'Prediction correct!':'The class predicted '+(pr.h!=null?ITEMS[pr.h].id:'nothing')+'.'}</p><p class="fb ${pr.e===easy.j?'good':'warn'}">Easiest: <b>${ITEMS[easy.j].id}</b> (p = ${f2(easy.p)}). ${pr.e===easy.j?'Prediction correct!':'The class predicted '+(pr.e!=null?ITEMS[pr.e].id:'nothing')+'.'}</p>`:''}</div>
+<div class="card"><h3>The formula, live</h3><p class="muted small">Tap an item to see its numbers.</p>${itemChips('dj',j)}<p style="font-size:24px;margin:14px 0 4px"><b>p = R ÷ N</b> = ${Math.round(s.p*a.n)} ÷ ${a.n} = <span class="hl">${f2(s.p)}</span></p><p class="muted">${esc(ITEMS[j].stem)}</p><span class="pill" style="background:var(--line)">${zone(s.p)[0]}</span></div></div>
+<div class="card bars" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>Difficulty of all 16 items</h3><span class="small"><span class="pill bad">below .20 very hard</span> <span class="pill mid">.20–.80 usable</span> <span class="pill" style="background:var(--tealT);color:var(--teal)">above .80 very easy</span></span></div>
+${a.it.map(x=>`<div class="r"><b>${ITEMS[x.j].id}${pr.h===x.j||pr.e===x.j?' ★':''}</b><div class="t"><div class="f" style="width:${rev?x.p*100:0}%;background:${zone(x.p)[1]}"></div></div><span class="v">${rev?f2(x.p):'?'}</span></div>`).join('')}</div>`});
+function luParts(){const a=analyse(resp(),ALL,S.pct),R=resp(),up=new Set(a.up),lo=new Set(a.lo);
+return{head:`<h3>Group size: top and bottom <span class="hl">${S.pct}%</span></h3><p class="muted small">${a.g} people in each group, out of ${a.n}</p>`,
+avs:a.ord.map(i=>`<div class="av ${up.has(i)?'u':lo.has(i)?'l':''}" title="${esc(R[i].nick)}: ${a.tot[i]}">${a.tot[i]}</div>`).join('')}}
+L('B','lineup','The line-up','Item analysis · Upper and lower groups','Everyone lines up by total score. The top and bottom groups become our comparison.',
+['Kelley’s 27% gives the sharpest contrast while keeping each group big enough.','Drag the slider to 50%: the groups get bigger but the contrast gets weaker.','Scores are anonymous: nicknames only.'],()=>{const a=analyse(resp(),ALL,S.pct),P=luParts();
+return`${smallN()}<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-end"><div id="luHead">${P.head}</div><div class="row"><button class="btn" data-a="pct" data-v="27">27%</button><button class="btn" data-a="pct" data-v="33">33%</button><button class="btn" data-a="pct" data-v="50">50%</button></div></div>
+<input type="range" min="10" max="50" step="1" value="${S.pct}" data-a="pctr" aria-label="Group percentage">
+<div class="avs" id="luAvs" style="margin-top:12px">${P.avs}</div>
+<p class="small muted" style="margin-top:8px">Each circle is one person, showing their total out of 16, highest first. <span class="pill ok">upper group</span> <span class="pill bad">lower group</span></p></div>
+<div class="card" style="margin-top:16px"><h3>Spread of total scores</h3>${hist(a.tot,16,{h:300})}</div>`});
+L('B','discrim','Discrimination in action','Item analysis · Discrimination index D','Does each item separate the strong from the weak? Compare the two groups item by item.',
+['D = (U − L) ÷ n. Show one item by hand, then reveal all.','Detective moment: one item has negative D. Ask why the weaker group would beat the stronger group.','Open the Teacher key to fix the answer key of the broken item and watch D flip.'],()=>{const a=analyse(resp(),ALL,S.pct),j=S.sel.xj??3,s=a.it[j],b=band(s.D),neg=a.it.filter(x=>x.D<0);
+const jar=(c,col,lab)=>`<div style="text-align:center"><div style="height:240px;width:120px;margin:0 auto;border:3px solid var(--navy);border-radius:0 0 18px 18px;border-top:0;position:relative;overflow:hidden;background:var(--card)"><div style="position:absolute;bottom:0;left:0;right:0;height:${c/a.g*100}%;background:${col};transition:height .8s"></div></div><p style="margin:8px 0 0;font-weight:700">${lab}</p><p class="big" style="font-size:40px">${c}<span class="muted" style="font-size:22px"> / ${a.g}</span></p></div>`;
+return`${smallN()}<div class="grid2"><div class="card"><h3>Pick an item</h3>${itemChips('xj',j)}<p class="muted small" style="margin-top:8px">${esc(ITEMS[j].stem)}</p><div class="row" style="justify-content:space-around;margin-top:10px">${jar(s.U,'var(--grn)','Upper '+S.pct+'%')}${jar(s.L,'var(--cor)','Lower '+S.pct+'%')}</div>
+<p style="font-size:24px;text-align:center">D = (${s.U} − ${s.L}) ÷ ${a.g} = <span class="hl" style="color:${b[2]}">${f2(s.D)}</span> <span class="pill ${b[1]}">${b[0]}</span></p></div>
+<div class="card"><h3>All items</h3><div class="bars">${a.it.map(x=>{const bb=band(x.D),w=Math.min(50,Math.abs(x.D)*50);return`<div class="r" style="grid-template-columns:50px minmax(0,1fr) 64px"><b>${ITEMS[x.j].id}</b><div class="t" style="position:relative;background:transparent;border-left:0"><div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--soft)"></div><div class="f" style="position:absolute;top:0;${x.D>=0?'left:50%':'right:50%'};width:${S.sel.xall?w:0}%;background:${bb[2]}"></div></div><span class="v">${S.sel.xall?f2(x.D):'?'}</span></div>`}).join('')}</div>
+<div class="row" style="margin-top:10px"><button class="pri" data-a="xall">${S.sel.xall?'Hide':'Reveal all D values'}</button></div>
+${S.sel.xall&&neg.length?`<p class="warn" style="margin-top:12px"><b>Detective moment:</b> ${neg.map(x=>ITEMS[x.j].id).join(', ')} ${neg.length>1?'have':'has'} negative D. The weaker group did better than the stronger group. Usual suspects: a wrong answer key, or an ambiguous item. Check the key!</p>`:''}
+${S.sel.xall&&!neg.length?`<p class="good" style="margin-top:12px">No negative D values now.${Object.keys(S.keyFix).length?' The key fix worked.':''}</p>`:''}
+<p class="small muted">Guide (Ebel): .40+ very good · .30–.39 good · .20–.29 marginal · below .20 poor · negative: check the key.</p></div></div>`});
+const METH=[['D','D (27%)','(U − L) ÷ n, top and bottom 27%','Quick by hand; the classic classroom index (Kelley).','Ignores the middle 46% of people.'],['D50','D (halves)','(U − L) ÷ n, top and bottom 50%','Uses everyone.','Weaker contrast, so values usually come out smaller.'],['rpb','Point-biserial r','Correlation of the item (0/1) with the total score','Uses every person’s exact score.','The item is part of the total, which inflates r on short tests.'],['rpbc','Corrected item–total r','Correlation with the total minus this item','The honest version for short tests; the main statistic for scales.','Needs a calculator or software.'],['phi','Phi coefficient','Association in a 2 × 2 table: group (upper/lower) × right/wrong','Shows how well the item alone predicts group membership.','Depends on the group split chosen.']];
+L('B','methods','Five ways to measure discrimination','Item analysis · Discrimination methods','The same items, judged five different ways. Do the methods agree?',
+['Tap a method to sort the items by it. The broken items sit at the bottom whichever method you use.','Methods disagree most on middling items. That is where judgement comes in.','The empirical item curve is the bridge to IRT: a smooth version of it is the item characteristic curve.'],()=>{const a=analyse(resp(),ALL,S.pct),m=S.sel.meth||'D',mm=METH.find(x=>x[0]===m),j=S.sel.mj??6,s=a.it[j];
+const ord=[...a.it].sort((x,y)=>(isNaN(y[m])?-9:y[m])-(isNaN(x[m])?-9:x[m]));const cc=v=>isNaN(v)?'':v<0?'background:var(--corT);color:var(--cor)':v<.2?'background:var(--corT)':v<.3?'background:var(--ambT)':'background:var(--grnT)';
+const icc=s.icc,slope=icc[4]-icc[0],verdict=slope>.25?['Rising: a good item','ok']:slope<-.05?['Falling: a broken item','bad']:['Flat: a useless item','mid'];
+const line=(X,Y)=>{let d='';icc.forEach((v,i)=>{d+=(i?'L':'M')+X(i+1)+' '+Y(isNaN(v)?0:v)});return`<path d="${d}" fill="none" stroke="var(--vio)" stroke-width="6" stroke-linejoin="round"/>`+icc.map((v,i)=>`<circle cx="${X(i+1)}" cy="${Y(isNaN(v)?0:v)}" r="11" fill="var(--vio)"/><text x="${X(i+1)}" y="${Y(isNaN(v)?0:v)-20}" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">${f2(v)}</text>`).join('')};
+return`${smallN()}<div class="card"><div class="row">${METH.map(x=>`<button class="it ${m===x[0]?'on':''}" data-a="meth" data-m="${x[0]}">${x[1]}</button>`).join('')}</div>
+<div class="grid3" style="margin-top:12px"><div><b>${mm[1]}</b><p class="small" style="margin:4px 0">${mm[2]}</p></div><div class="good small"><b>Strength:</b> ${mm[3]}</div><div class="warn small"><b>Weakness:</b> ${mm[4]}</div></div>
+<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Item</th>${METH.map(x=>`<th class="n" style="${x[0]===m?'color:var(--pc)':''}">${x[1]}</th>`).join('')}<th>Verdict</th></tr></thead><tbody>
+${ord.map(x=>`<tr><td><b>${ITEMS[x.j].id}</b></td>${METH.map(y=>`<td class="n" style="${cc(x[y[0]])};${y[0]===m?'font-weight:700':''}">${f2(x[y[0]])}</td>`).join('')}<td><span class="pill ${band(x.D)[1]}">${band(x.D)[0]}</span></td></tr>`).join('')}</tbody></table></div></div>
+<div class="grid2" style="margin-top:16px"><div class="card"><h3>Empirical item curve</h3><p class="muted small">Proportion correct in five score groups, lowest to highest. Tap an item.</p>${itemChips('mj',j)}
+${scatter([],[],{h:420,xr:[.5,5.5],yr:[0,1],xt:[1,2,3,4,5],xf:v=>['Lowest','','Middle','','Highest'][v-1],yt:[0,.5,1],yf:f2,xl:'Score group',yl:'Proportion correct',line,alt:'Empirical item curve'})}</div>
+<div class="card"><h3>${ITEMS[j].id}: <span class="pill ${verdict[1]}">${verdict[0]}</span></h3><p class="muted">${esc(ITEMS[j].stem)}</p><ul><li><b>Rising</b>: stronger people succeed more. That is discrimination.</li><li><b>Flat</b>: everyone has the same chance. The item tells us nothing.</li><li><b>Falling</b>: weaker people do better. Check the key or the wording.</li></ul><p class="good small">Item Response Theory fits a smooth S-shaped curve to exactly this pattern: the item characteristic curve.</p></div></div>`});
+L('B','distractors','Distractor detective','Item analysis · Distractor analysis','Are the wrong options doing their job? A good distractor attracts the lower group.',
+['Predict first: which option of K1 did nobody choose?','Danger sign: a wrong option that the upper group prefers. That points to a miskey or an ambiguity.','A dead distractor turns a 4-option item into a 3-option one, which raises guessing.'],()=>{const a=analyse(resp(),ALL,S.pct),j=S.sel.vj??8,s=a.it[j],K=keys()[j],mx=Math.max(1,...L4.map(l=>Math.max(s.ou[l],s.ol[l]))),dd=deadOpt(a,j),dg=danger(a,j);
+const flagged=ALL.map(i=>[i,deadOpt(a,i),danger(a,i)]).filter(x=>x[1].length||x[2].length);
+return`${smallN()}<div class="grid2"><div class="card"><h3>Pick an item</h3>${itemChips('vj',j)}<p style="margin-top:10px"><b>${esc(ITEMS[j].stem)}</b></p>
+${L4.map((l,i)=>`<div style="margin:12px 0"><div class="row" style="justify-content:space-between"><span><b>${l}.</b> ${esc(ITEMS[j].o[i])} ${l===K?'<span class="pill ok">key</span>':''}${dd.includes(l)?'<span class="pill bad">dead</span>':''}${dg.includes(l)?'<span class="pill bad">danger</span>':''}</span><span class="small muted">${s.opt[l]} chose this</span></div>
+<div class="bars"><div class="r" style="grid-template-columns:70px minmax(0,1fr) 40px;margin:3px 0"><span class="small">Upper</span><div class="t"><div class="f" style="width:${s.ou[l]/mx*100}%;background:var(--navy)"></div></div><span class="v">${s.ou[l]}</span></div><div class="r" style="grid-template-columns:70px minmax(0,1fr) 40px;margin:3px 0"><span class="small">Lower</span><div class="t"><div class="f" style="width:${s.ol[l]/mx*100}%;background:var(--gold)"></div></div><span class="v">${s.ol[l]}</span></div></div></div>`).join('')}</div>
+<div class="stack"><div class="card"><h3>Reading the pattern</h3><ul><li><b>Key</b>: upper group should choose it more than the lower group.</li><li><b>Good distractor</b>: chosen more by the lower group.</li><li><b>Dead distractor</b>: chosen by almost nobody. Replace it.</li><li><b>Danger</b>: a wrong option the upper group prefers. Ambiguous or miskeyed.</li></ul></div>
+<div class="card"><h3>Flagged across the test</h3>${flagged.length?flagged.map(([i,d,g])=>`<p style="margin:6px 0"><button class="it" data-a="vj" data-j="${i}">${ITEMS[i].id}</button> ${d.length?'dead: '+d.join(', '):''} ${g.length?' danger: '+g.join(', '):''}</p>`).join(''):'<p class="muted">No flags.</p>'}</div></div></div>`});
+L('B','decide','Decision room','Item analysis · Keep, revise or drop','Every item is a token on the map of difficulty and discrimination. Decide together.',
+['Go item by item. Read the item aloud before deciding: statistics flag, people decide.','Watch the blueprint meter: we need 5 reasoning and 5 know-how items in the final 10.','Usually more good know-how items survive than we need. The class must choose which to let go.'],()=>{const a=analyse(resp(),ALL,S.pct),dec=j=>S.dec[j]||suggest(a,j)[0],kept=ALL.filter(j=>['keep','revise'].includes(dec(j))),kr=kept.filter(j=>ITEMS[j].sec==='R').length,kk=kept.length-kr;
+const col=j=>({keep:'var(--grn)',revise:'var(--gold)',drop:'var(--cor)',check:'#8E2A20'})[dec(j)];
+const cellCov=Object.values(CELLS).flat().map(([c,n])=>[n,kept.filter(j=>ITEMS[j].cell===c).length]);
+return`${smallN()}<div class="card"><h3>Difficulty × discrimination</h3>${scatter(a.it.map(x=>x.p),a.it.map(x=>Math.max(-.3,x.D)),{h:520,xr:[0,1],yr:[-.3,.9],xt:[0,.2,.5,.8,1],xf:f2,yt:[-.2,0,.2,.3,.6],yf:f2,xl:'Difficulty p (higher = easier)',yl:'Discrimination D',labels:ITEMS.map(i=>i.id),col,vl:[.2,.8],bands:[[.3,.9,'var(--grnT)'],[.2,.3,'var(--ambT)'],[0,.2,'var(--corT)'],[-.3,0,'var(--chk)']],alt:'Items plotted by difficulty and discrimination'})}<p class="small muted">Green band keep (D ≥ .30) · amber revise · pink drop · dark pink: check the key. Dashed lines: p = .20 and .80.</p></div>
+<div class="grid2" style="margin-top:16px;align-items:start"><div class="card"><h3>Final test meter</h3><p style="font-size:22px;margin:6px 0">Kept: <b>${kept.length}</b> / target 10</p><p>Reasoning <b style="color:${kr===5?'var(--grn)':'var(--cor)'}">${kr}</b> / 5 · Know-how <b style="color:${kk===5?'var(--grn)':'var(--cor)'}">${kk}</b> / 5</p>
+<div class="row" style="gap:6px">${cellCov.map(([n,c])=>`<span class="pill ${c?'ok':'bad'}">${n}: ${c}</span>`).join('')}</div>
+<div class="row" style="margin-top:12px"><button class="btn" data-a="decreset">Use tool suggestions</button><button class="pri" data-a="lock">${S.final?'Re-lock final test':'Lock final test'} (${kept.length})</button></div>${S.final?`<p class="good small" style="margin-top:10px">Locked: ${S.final.map(j=>ITEMS[j].id).join(', ')}</p>`:''}</div>
+<div class="card scroll"><table><thead><tr><th>Item</th><th class="n">p</th><th class="n">D</th><th>Tool says</th><th>Class decides</th></tr></thead><tbody>${ALL.map(j=>{const sg=suggest(a,j);return`<tr><td><b>${ITEMS[j].id}</b></td><td class="n">${f2(a.it[j].p)}</td><td class="n">${f2(a.it[j].D)}</td><td class="small">${sg[1]}</td><td><div class="row" style="gap:4px;flex-wrap:nowrap">${['keep','revise','drop'].map(d=>`<button class="it ${dec(j)===d?'on':''}" style="min-height:38px;padding:4px 9px;font-size:14px" data-a="dec" data-j="${j}" data-d="${d}">${d}</button>`).join('')}</div></td></tr>`}).join('')}</tbody></table></div></div></div>`});
+
+L('C','reliability','Reliability','Standardisation · Reliability','Is our final test consistent? Compare the 16-item draft with our final test.',
+['KR-20 is Cronbach’s alpha for right-or-wrong items.','Usually reliability RISES after item analysis even though the test is shorter: we removed noise.','Split-half: correlate odd and even items, then step up with Spearman–Brown because each half is only half a test. Full treatment in Unit 3.'],()=>{const fi=finalIdx(),d=analyse(resp(),ALL,S.pct),f=analyse(resp(),fi,S.pct),sem=f.sd*Math.sqrt(1-f.kr20);
+return`${smallN()}<div class="grid3"><div class="card" style="text-align:center"><h3>Draft (16 items)</h3>${gauge(d.kr20,'KR-20')}</div><div class="card" style="text-align:center;border-color:var(--pc)"><h3>Final (${fi.length} items)</h3>${gauge(f.kr20,'KR-20')}</div><div class="card" style="text-align:center"><h3>Final, split-half</h3>${gauge(f.sb,'Spearman–Brown')}<p class="small muted">odd–even r = ${f2(f.rh)}</p></div></div>
+<div class="grid2" style="margin-top:16px"><div class="card"><h3>What happened?</h3><p style="font-size:20px">${f.kr20>d.kr20?`Reliability went <b style="color:var(--grn)">up</b>, from ${f2(d.kr20)} to ${f2(f.kr20)}, even though we removed ${16-fi.length} items. The dropped items were mostly noise.`:`Reliability went from ${f2(d.kr20)} to ${f2(f.kr20)}. Shorter tests usually lose some reliability; ask whether the items we dropped were measuring the same thing.`}</p>
+<p>Standard error of measurement: <b>SEM = SD × √(1 − r)</b> = ${f1(f.sd)} × √(1 − ${f2(f.kr20)}) = <span class="hl">${f1(sem)}</span> marks.</p></div>
+<div class="card"><h3>Formulas in plain words</h3><ul><li><b>KR-20</b> = k ÷ (k − 1) × (1 − Σpq ÷ variance of totals): how much the items hang together.</li><li><b>Split-half</b>: score odd and even items separately and correlate them.</li><li><b>Spearman–Brown</b>: 2r ÷ (1 + r), the reliability of the full-length test.</li><li>Rule of thumb: .70+ for research, .90+ for decisions about individuals.</li></ul></div></div>`});
+L('C','validity','Validity evidence','Standardisation · Validity','Validity is evidence that our scores mean what we claim. Three kinds of evidence, from our own data.',
+['Content: does the final test still cover the blueprint?','Criterion: a self-rating is a weak criterion. Ask what a better one would be (an exam mark, a teacher rating).','Internal structure: reasoning and know-how should be related, but not identical.'],()=>{const fi=finalIdx(),f=analyse(resp(),fi,S.pct),rc=cor(f.tot,f.rating),rs=cor(f.rT,f.kT),cov=Object.values(CELLS).flat().map(([c,n])=>[n,fi.filter(j=>ITEMS[j].cell===c).length]);
+const jit=i=>((i*37)%11-5)/30;
+return`${smallN()}<div class="card"><h3>Content evidence</h3><p class="muted small">Final items per blueprint cell</p><div class="bars">${cov.map(([n,c])=>`<div class="r" style="grid-template-columns:150px minmax(0,1fr) 30px"><span class="small">${n}</span><div class="t"><div class="f" style="width:${c/3*100}%;background:var(--pc)"></div></div><span class="v">${c}</span></div>`).join('')}</div>${cov.some(x=>!x[1])?'<p class="warn small">A cell is empty: content coverage has a hole.</p>':'<p class="good small">Every cell is still covered.</p>'}</div>
+<div class="grid2" style="margin-top:16px"><div class="card"><h3>Criterion evidence</h3>${scatter(f.tot.map((t,i)=>t+jit(i)),f.rating.map((r,i)=>r+jit(i+3)),{h:420,xr:[-.5,fi.length+.5],yr:[0,11.5],xt:[0,Math.round(fi.length/2),fi.length],yt:[1,5,10],xl:'Test score',yl:'Self-rating',alt:'Test score against self-rating'})}<p style="font-size:22px;margin:4px 0">r = <b>${f2(rc)}</b></p><p class="small muted">${rc>.3?'A moderate positive link: some criterion evidence.':'A weak link. With a weak criterion and a small sample, that is not surprising.'}</p></div>
+<div class="card"><h3>Internal structure</h3>${scatter(f.rT.map((t,i)=>t+jit(i)),f.kT.map((r,i)=>r+jit(i+5)),{h:420,xr:[-.5,fi.filter(j=>ITEMS[j].sec==='R').length+.5],yr:[-.5,fi.filter(j=>ITEMS[j].sec==='K').length+1.2],xt:[0,fi.filter(j=>ITEMS[j].sec==='R').length],yt:[0,fi.filter(j=>ITEMS[j].sec==='K').length],xl:'Reasoning part',yl:'Know-how part',col:()=>'var(--teal)',alt:'Reasoning part against know-how part'})}<p style="font-size:22px;margin:4px 0">r = <b>${f2(rs)}</b></p><p class="small muted">${rs>.7?'Very high: the two parts may be measuring one thing.':rs>.2?'Related but distinct: two parts of one test, as planned.':'Barely related: should they be scored as one total?'}</p></div></div>`});
+const CHK=['Instructions read aloud word for word','Same time limit: 20 minutes','Same answer format: one option per question','Quiet room, no discussion or help','Same order of items for everyone','Same scoring key, applied mechanically'];
+const defInstr=()=>'This is a short test of reasoning and psychology knowledge. Read each question and choose the ONE best answer. There is no negative marking, so answer every question. Do not discuss your answers. You have 20 minutes. Use a nickname, not your real name.';
+L('C','standard','Standardisation','Standardisation · Conditions and sample','A standardised test is given, scored and interpreted the same way for everyone, against a suitable reference group.',
+['Tick each condition as the class agrees it. These go into the manual.','Is our class a good norm group? Too small, one college, one year: a teaching group, not a norm group.','The demo group stands in for a larger standardisation sample. Say clearly that it is simulated.'],()=>{const fi=finalIdx(),c=S.classResp.length?analyse(S.classResp,fi,S.pct):null,dm=analyse(DEMO,fi,S.pct);
+return`<div class="grid2"><div class="card"><h3>Uniform conditions</h3>${CHK.map((t,i)=>`<button class="opt ${S.check[i]?'on':''}" data-a="chk" data-i="${i}">${S.check[i]?'✓ ':''}${t}</button>`).join('')}
+<h3 style="margin-top:14px">Administration instructions (for the manual)</h3><textarea id="instr" rows="5" aria-label="Administration instructions">${esc(S.instr||defInstr())}</textarea><div class="row" style="margin-top:8px"><button class="btn" data-a="saveinstr">Save instructions</button></div></div>
+<div class="stack"><div class="card"><h3>Who should the norm group be?</h3><table><thead><tr><th></th><th class="n">n</th><th class="n">Mean</th><th class="n">SD</th></tr></thead><tbody><tr><td>Our class</td><td class="n">${c?c.n:'–'}</td><td class="n">${c?f1(c.mean):'–'}</td><td class="n">${c?f1(c.sd):'–'}</td></tr><tr><td>Demo group (simulated)</td><td class="n">${dm.n}</td><td class="n">${f1(dm.mean)}</td><td class="n">${f1(dm.sd)}</td></tr></tbody></table>
+<div class="row" style="margin-top:12px"><button class="it ${S.normSrc==='class'?'on':''}" data-a="norm" data-v="class" ${c?'':'disabled'}>Use our class</button><button class="it ${S.normSrc==='demo'?'on':''}" data-a="norm" data-v="demo">Use demo group</button></div></div>
+<div class="card"><h3>A good standardisation sample is…</h3><ul><li><b>Large</b>: hundreds, not dozens.</li><li><b>Representative</b> of the people who will take the test (colleges, regions, language, gender).</li><li><b>Recent</b>: norms go out of date.</li><li><b>Tested under the standard conditions</b> on the left.</li></ul></div></div></div>`});
+function nmParts(nt,x){const row=nt.rows[x];return{
+hist:hist(nt.tot,nt.k,{h:330,curve:1,hi:x,col:'var(--vio)'}),
+raw:`Raw score <b style="font-size:28px">${x}</b> / ${nt.k}`,
+out:`<div class="grid3" style="margin-top:10px">${[['Percentile rank',f1(row.pr)],['z score',f2(row.z)],['T score',f1(row.T)],['Stanine',row.st],['Sten',row.sten],['Frequency',row.f]].map(([a,b])=>`<div style="background:var(--pcT);border-radius:14px;padding:10px"><div class="small muted">${a}</div><div style="font-size:30px;font-weight:700">${b}</div></div>`).join('')}</div>
+<p class="small" style="margin-top:10px">A raw score of ${x} is better than about <b>${Math.round(row.pr)}%</b> of the norm group.</p>`,
+tbl:`<table><thead><tr><th class="n">Raw</th><th class="n">f</th><th class="n">Percentile rank</th><th class="n">z</th><th class="n">T</th><th class="n">Stanine</th><th class="n">Sten</th></tr></thead><tbody>${nt.rows.map(r=>`<tr style="${r.x===x?'background:var(--pcT);font-weight:700':''}"><td class="n">${r.x}</td><td class="n">${r.f}</td><td class="n">${f1(r.pr)}</td><td class="n">${f2(r.z)}</td><td class="n">${f1(r.T)}</td><td class="n">${r.st}</td><td class="n">${r.sten}</td></tr>`).join('')}</tbody></table>`}}
+const rawX=nt=>Math.max(0,Math.min(S.sel.raw??Math.round(nt.mean),nt.k));
+L('C','norms','Norms','Standardisation · Norms and derived scores','A raw score means little alone. Norms tell us where it stands in the reference group.',
+['Slide the raw score and watch every derived score update.','Percentile rank = % of the norm group scoring below, counting half of those tied.','T = 50 + 10z; stanine and sten put scores into 9 or 10 bands.'],()=>{const nt=normTable(),x=rawX(nt),P=nmParts(nt,x);
+return`<div class="grid2"><div class="card"><h3>Norm group: ${S.normSrc==='class'&&S.classResp.length?'our class':'demo group (simulated)'}, n = ${nt.n}</h3><p class="muted small">Mean ${f1(nt.mean)}, SD ${f1(nt.sd)}</p><div id="nmHist">${P.hist}</div></div>
+<div class="card"><h3>Score converter</h3><p id="nmRaw">${P.raw}</p><input type="range" min="0" max="${nt.k}" value="${x}" data-a="raw" aria-label="Raw score"><div id="nmOut">${P.out}</div></div></div>
+<div class="card scroll" style="margin-top:16px"><h3>Norm table</h3><div id="nmTbl">${P.tbl}</div></div>`});
+L('C','manual','The test manual','Standardisation · Manual','Everything we decided, written up. A test without a manual is a medicine without a label.',
+['Scroll through the manual together and check each section against the level it came from.','Download it, then open it in Word to edit and print.','Badge time: the class has built and standardised a test.'],()=>`<div class="row noprint" style="margin-bottom:14px"><button class="pri" data-a="dlman">Download manual (.html)</button><button class="btn" data-a="print">Print</button><button class="btn" data-a="cpman">Copy text</button></div><div class="paper" id="manual">${manualBody()}</div>`);
+
+function normTable(){const fi=finalIdx(),R=S.normSrc==='class'&&S.classResp.length?S.classResp:DEMO,a=analyse(R,fi,S.pct),k=fi.length,n=a.n,fr=Array(k+1).fill(0);a.tot.forEach(t=>fr[t]++);let below=0;
+const rows=fr.map((f,x)=>{const pr=(below+.5*f)/n*100,z=a.sd?(x-a.mean)/a.sd:0;below+=f;return{x,f,pr,z,T:50+10*z,st:z<-1.75?1:z<-1.25?2:z<-.75?3:z<-.25?4:z<.25?5:z<.75?6:z<1.25?7:z<1.75?8:9,sten:Math.max(1,Math.min(10,Math.round(5.5+2*z)))}});return{k,n,rows,mean:a.mean,sd:a.sd,tot:a.tot}}
+const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
+function manualBody(){const fi=finalIdx(),a=analyse(resp(),fi,S.pct),nt=normTable(),K=keys(),nm=esc(S.name)+'-'+fi.length,simN=!(S.normSrc==='class'&&S.classResp.length),sem=a.sd*Math.sqrt(1-a.kr20);
+const plan=PLANQ.map((q,i)=>{const k=S.plan[i]!=null?S.plan[i]:q[1].findIndex(o=>o[2]);return q[1][k][0]});
+return`<h1>${nm}: Test manual</h1><p>Constructed by M.A. Psychology, Semester III (PSY9101T), as a class exercise in test construction. Generated ${esc(new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}))}.</p>
+<h2>1. Purpose and construct</h2><p>The ${nm} measures <b>${esc(lc(plan[0]))}</b> in <b>${esc(plan[1])}</b>. Intended use: <b>${esc(lc(plan[2]))}</b>. It is not intended for selection, diagnosis or any decision about an individual.</p>
+<h2>2. Format</h2><p>${esc(plan[3])}. ${fi.length} items: ${fi.filter(j=>ITEMS[j].sec==='R').length} reasoning and ${fi.filter(j=>ITEMS[j].sec==='K').length} psychology know-how. Built from a 16-item draft through item analysis.</p>
+<h2>3. Blueprint</h2><table><thead><tr><th>Section</th><th>Content area</th><th>Items</th></tr></thead><tbody>${Object.entries(CELLS).map(([sc,cs])=>cs.map(([c,n])=>`<tr><td>${SECN[sc]}</td><td>${n}</td><td>${fi.filter(j=>ITEMS[j].cell===c).map(j=>ITEMS[j].id).join(', ')||'–'}</td></tr>`).join('')).join('')}</tbody></table>
+<h2>4. Administration</h2><p>${esc(S.instr||defInstr())}</p><p>Standard conditions: ${CHK.filter((_,i)=>S.check[i]).map(esc).join('; ')||'to be agreed'}.</p>
+<h2>5. Items and scoring key</h2><table><thead><tr><th>#</th><th>Item</th><th>Key</th><th>p</th><th>D</th><th>Corrected r</th></tr></thead><tbody>${fi.map((j,i)=>`<tr><td>${i+1}</td><td>${esc(ITEMS[j].stem)}</td><td>${K[j]}${S.keyFix[j]?' (corrected)':''}</td><td>${f2(a.it[j].p)}</td><td>${f2(a.it[j].D)}</td><td>${f2(a.it[j].rpbc)}</td></tr>`).join('')}</tbody></table><p>One mark per correct answer; no negative marking. Raw score range 0–${fi.length}. Item statistics from ${src()}.</p>
+<h2>6. Reliability</h2><p>KR-20 = ${f2(a.kr20)}. Split-half (odd–even) r = ${f2(a.rh)}, Spearman–Brown corrected = ${f2(a.sb)}. Standard error of measurement = ${f1(sem)} marks (n = ${a.n}).</p>
+<h2>7. Validity evidence</h2><ul><li><b>Content:</b> items map onto a six-cell blueprint (section 3).</li><li><b>Criterion-related:</b> correlation with self-rated reasoning ability, r = ${f2(cor(a.tot,a.rating))}.</li><li><b>Internal structure:</b> reasoning and know-how parts correlate r = ${f2(cor(a.rT,a.kT))}.</li></ul>
+<h2>8. Norms</h2><p>Norm group: ${simN?'<b>simulated demonstration group</b> (n = 120). These are not real norms.':'the class that took the tryout (n = '+nt.n+')'}. Mean = ${f1(nt.mean)}, SD = ${f1(nt.sd)}.</p><table><thead><tr><th>Raw</th><th>Percentile rank</th><th>z</th><th>T</th><th>Stanine</th><th>Sten</th></tr></thead><tbody>${nt.rows.map(r=>`<tr><td>${r.x}</td><td>${f1(r.pr)}</td><td>${f2(r.z)}</td><td>${f1(r.T)}</td><td>${r.st}</td><td>${r.sten}</td></tr>`).join('')}</tbody></table>
+<h2>9. Limitations</h2><ul><li>Small${simN?', partly simulated':''} tryout and norm samples from a single class; statistics are unstable.</li><li>The criterion (self-rating) is weak; stronger criterion evidence is needed.</li><li>Test–retest reliability was not assessed.</li><li>For teaching use only.</li></ul>`}
+
+/* ================= SHELL ================= */
+const CLS={A:['var(--teal)','var(--tealT)','Class A · Planning and tryout'],B:['var(--amb)','var(--ambT)','Class B · Item analysis'],C:['var(--vio)','var(--vioT)','Class C · Standardisation']};
+function mapView(){return`<div class="lvhead"><div><h2>The quest map</h2><p>Sixteen levels across three classes. Tap any level to jump in.</p></div></div>
+<div class="map">${['A','B','C'].map(c=>`<div><p style="font-weight:700;color:${CLS[c][0]};margin:0 0 8px">${CLS[c][2]}</p><div class="row">${LV.map((l,i)=>l.cls!==c?'':`<button class="node ${S.done[i]?'done':''}" style="--pc:${CLS[c][0]};--pcT:${CLS[c][1]}" data-a="go" data-i="${i}"><span class="k" style="color:${CLS[c][0]}">${i}</span><b>${l.title}</b><small>${S.done[i]?'Completed':l.tag.split('·')[1]||''}</small></button>`).join('')}</div></div>`).join('')}</div>
+<div class="card" style="margin-top:20px"><h3>Data in use</h3><p>All statistics use ${src()}. ${S.classResp.length?'':'Collect your class’s answers in Level 4, or keep using the demo class.'}</p><div class="row"><button class="btn" data-a="setup">Setup and Google Form</button></div></div>`}
+function keyPanel(){if(!showKey)return'';const a=analyse(resp(),ALL,S.pct);return`<div class="keypanel"><h3>Teacher key (hide before showing the class)</h3>${ITEMS.map((it,j)=>it.pl?`<p class="small" style="margin:6px 0"><b>${it.id}</b> · ${PLANT[it.pl]} <span class="muted">(now p = ${f2(a.it[j].p)}, D = ${f2(a.it[j].D)})</span></p>`:'').join('')}
+<div class="row" style="margin-top:8px"><span class="small"><b>Fix a key:</b></span><select id="kfItem" aria-label="Item">${ITEMS.map((it,j)=>`<option value="${j}" ${it.pl==='miskey'?'selected':''}>${it.id}</option>`).join('')}</select><select id="kfKey" aria-label="New key">${L4.map(l=>`<option>${l}</option>`).join('')}</select><button class="btn" data-a="kfix">Apply</button>${Object.keys(S.keyFix).length?`<button class="btn" data-a="kreset">Undo key fixes (${Object.keys(S.keyFix).map(j=>ITEMS[j].id).join(', ')})</button>`:''}</div></div>`}
+function render(){const app=$('#app');try{const h=S.lv<0?'#map':'#level-'+S.lv;if(location.hash!==h)history.replaceState(null,'',h)}catch(e){}$('#srcChip').textContent=S.source==='class'&&S.classResp.length?'Our class · n = '+S.classResp.length:'Demo class · n = 120';$('#tL').textContent=S.teams.L;$('#tR').textContent=S.teams.R;$('#keyBtn').style.background=showKey?'#9A5B00':'';
+if(S.lv<0){document.documentElement.style.removeProperty('--pc');document.documentElement.style.removeProperty('--pcT');app.innerHTML=keyPanel()+mapView();return}
+const l=LV[S.lv],c=CLS[l.cls];document.documentElement.style.setProperty('--pc',c[0]);document.documentElement.style.setProperty('--pcT',c[1]);
+let body;try{body=l.body()}catch(e){body=`<p class="warn">This level could not draw: ${esc(e.message)}</p>`}
+app.innerHTML=`${keyPanel()}<div class="lvhead"><span class="lvnum">${S.lv}</span><div><div class="tag">${l.tag}</div><h2>${l.title}</h2><p>${l.intro}</p></div></div>
+<div class="layout"><div>${body}</div><aside class="notes"><h3>Teach it</h3><ul>${l.notes.map(n=>`<li>${n}</li>`).join('')}</ul><p class="small muted" style="margin-top:10px">Data: ${src()}</p></aside></div>
+<div class="foot"><button class="btn" data-a="go" data-i="${S.lv-1}" ${S.lv===0?'disabled':''}>← Previous</button><button class="btn" data-a="map">Level map</button><button class="pri" data-a="complete">${S.lv===LV.length-1?'Finish the quest ★':'Level complete → next'}</button></div>`}
+function go(i){S.lv=Math.max(-1,Math.min(LV.length-1,i));try{history.replaceState(null,'',S.lv<0?'#map':'#level-'+S.lv)}catch(e){}save();render();window.scrollTo(0,0)}
+function setupView(){const code=formScript();return`<div class="sheet"><div class="row" style="justify-content:space-between"><h2>Setup</h2><button class="btn" data-a="close">Close</button></div>
+<div class="card" style="margin-top:14px"><h3>1. Create the Google Form (once)</h3><ol><li>Open <b>forms.new</b> (a blank Google Form). Click the <b>⋮</b> menu (top right) → <b>Apps Script</b>.</li><li>Delete what is there, paste the code below, press <b>Run</b> and allow access when Google asks.</li><li>The <b>Execution log</b> prints the student link and the responses sheet link. If it says to link the sheet yourself: in the form, Responses tab → <b>Link to Sheets</b>.</li><li>Paste the student link into box 2 below so Level 4 can show it.</li></ol><div class="row" style="justify-content:flex-end"><button class="btn" data-a="cpcode">Copy code</button></div><pre id="code">${esc(code)}</pre></div>
+<div class="card" style="margin-top:14px"><h3>2. Links</h3><label class="small"><b>Student form link</b> (shown in Level 4)</label><input type="url" id="formUrl" value="${esc(S.formUrl)}" placeholder="https://forms.gle/…">
+<label class="small" style="display:block;margin-top:10px"><b>Published CSV link</b> (in the responses sheet: File → Share → Publish to web → choose the <i>Form responses</i> tab and <i>Comma-separated values (.csv)</i> → Publish → copy the link)</label><input type="url" id="csvUrl" value="${esc(S.csvUrl)}" placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?output=csv">
+<div class="row" style="margin-top:12px"><button class="pri" data-a="savelinks">Save links</button><button class="btn" data-a="fetch">Fetch responses now</button><label class="btn" style="display:inline-flex;align-items:center">Upload CSV<input type="file" accept=".csv,text/csv" data-a="upload" hidden></label></div>
+<p class="small muted">Google can take up to about 5 minutes to update a published sheet. If new answers are slow to appear, use File → Download → Comma-separated values in the sheet, then Upload.</p></div>
+<div class="card" style="margin-top:14px"><h3>3. Session</h3><p class="small muted">Progress is saved automatically in this browser on this computer. Download a session file before each class ends, so you can carry on from another computer.</p><div class="row"><button class="btn" data-a="dlsess">Download session file</button><label class="btn" style="display:inline-flex;align-items:center">Load session file<input type="file" accept=".json,application/json" data-a="loadsess" hidden></label><button class="btn" data-a="resetq">Start a new quest</button></div></div></div>`}
+function formScript(){const it=ITEMS.map((t,j)=>`  ['Q${j+1}. ${t.stem.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}', [${t.o.map((o,k)=>`'${L4[k]}. ${o.replace(/'/g,"\\'")}'`).join(', ')}]]`).join(',\n');
+return`function createQuestForm() {
+  // Works best when pasted into a BLANK form's own Apps Script
+  // (forms.new, then the three-dot menu, then Apps Script).
+  var form = null;
+  try { form = FormApp.getActiveForm(); } catch (e) {}
+  if (!form) {
+    for (var t = 0; t < 3 && !form; t++) {
+      try { form = FormApp.create('${S.name}-16 Draft Tryout'); }
+      catch (e) { Utilities.sleep(4000); }
+    }
+  }
+  if (!form) throw new Error('Google would not create the form here. Open forms.new, then the three-dot menu, then Apps Script, paste this code there and Run.');
+  form.getItems().forEach(function (it) { form.deleteItem(it); });
+  form.setTitle('${S.name}-16 Draft Tryout');
+  form.setDescription('${defInstr().replace(/'/g,"\\'")}');
+  form.setCollectEmail(false);
+  try { form.setRequireLogin(false); } catch (e) {}
+  form.addTextItem().setTitle('Nickname (not your real name)').setRequired(true);
+  var items = [
+${it}
+  ];
+  items.forEach(function (q) {
+    form.addMultipleChoiceItem().setTitle(q[0]).setChoiceValues(q[1]).setRequired(true);
+  });
+  form.addScaleItem().setTitle('Self-rating: how good are you at reasoning puzzles?')
+      .setBounds(1, 10).setLabels('Very poor', 'Excellent').setRequired(true);
+  Logger.log('Student link: ' + form.getPublishedUrl());
+  try {
+    var ss = SpreadsheetApp.create('${S.name}-16 Responses');
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+    Utilities.sleep(3000);
+    SpreadsheetApp.flush();
+    var book = SpreadsheetApp.openById(ss.getId());
+    book.getSheets().forEach(function (sh) {
+      if (/^form/i.test(sh.getName())) { book.setActiveSheet(sh); book.moveActiveSheet(1); }
+    });
+    book.getSheets().forEach(function (sh) {
+      if (!/^form/i.test(sh.getName()) && sh.getLastRow() === 0 && book.getSheets().length > 1) book.deleteSheet(sh);
+    });
+    Logger.log('Responses sheet: ' + ss.getUrl());
+  } catch (e) {
+    Logger.log('Form is ready. Link the sheet yourself: Responses tab, then Link to Sheets.');
+  }
+}`}
+
+/* ================= ACTIONS ================= */
+function fx(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#D29A2B','#0E7C7B','#6B45A3','#C1443A','#2E7D4F','#1F3864'];const P=[...Array(140)].map(()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,s:6+Math.random()*8,c:cols[Math.floor(Math.random()*6)],r:Math.random()*6}));let t=0;
+const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++t<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)};step()}
+function saveFile(name,data,type){try{const b=new Blob([data],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Downloaded '+name)}catch(e){toast('Download is blocked here. Use Copy instead.')}}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Copy was blocked. Select the text and copy it by hand.')}}
+const A={map:()=>go(-1),go:d=>go(+d.i),
+src:()=>{if(!S.classResp.length){toast('No class responses yet. Collect them in Level 4.');return}S.source=S.source==='class'?'demo':'class';cache={};save();render()},
+team:d=>{S.teams[d.t]++;save();render()},key:()=>{showKey=!showKey;render()},
+setup:()=>{$('#modal').innerHTML=`<div class="modal" data-a="bg">${setupView()}</div>`},close:()=>{$('#modal').innerHTML=''},bg:(d,el,e)=>{if(e.target===el)$('#modal').innerHTML=''},
+complete:()=>{if(busy)return;S.done[S.lv]=1;fx();if(S.lv<LV.length-1){busy=true;const nx=S.lv+1;setTimeout(()=>{busy=false;go(nx)},650)}else{save();render();toast('Quest complete. Well done, psychometricians!')}},
+plan:d=>{S.plan[d.i]=+d.k;save();render()},rename:()=>{S.name=cleanName($('#tname').value);save();render();toast('Test name saved')},
+bpsel:d=>{S.sel.bp=+d.j;render()},bpcell:(d,el)=>{const j=S.sel.bp;if(j==null)return;S.bp[j]=d.c;S.sel.bp=null;if(ITEMS[j].cell!==d.c){render();toast(ITEMS[j].id+' belongs somewhere else. Try again.');delete S.bp[j];setTimeout(render,1300)}else{save();render()}},
+bpauto:()=>{ITEMS.forEach((it,j)=>S.bp[j]=it.cell);save();render()},bpclear:()=>{S.bp={};save();render()},
+clsel:d=>{S.sel.cl=+d.i;render()},clflaw:(d,el)=>{const i=S.sel.cl;if(i==null){toast('Pick an item first.');return}if(BAD[i][1]===d.f){S.clinic[i]=d.f;fx();save();render()}else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);toast('Not quite. Read it aloud again.')}},
+fetch:()=>fetchResponses(false),auto:()=>{if(auto){clearInterval(auto);auto=null}else{fetchResponses(true);auto=setInterval(()=>{if(LV[S.lv]&&LV[S.lv].id==='tryout')fetchResponses(true);else{clearInterval(auto);auto=null}},20000)}render()},
+usedemo:()=>{S.source='demo';cache={};save();render()},useclass:()=>{S.source='class';cache={};save();render()},
+predH:d=>{S.pred.h=+d.j;save();render()},predE:d=>{S.pred.e=+d.j;save();render()},drev:()=>{S.sel.drev=!S.sel.drev;if(S.sel.drev){const a=analyse(resp(),ALL,S.pct);const h=a.it.reduce((m,x)=>x.p<m.p?x:m);if(S.pred.h===h.j)fx()}render()},dj:d=>{S.sel.dj=+d.j;render()},
+pct:d=>{S.pct=+d.v;save();render()},xj:d=>{S.sel.xj=+d.j;render()},xall:()=>{S.sel.xall=!S.sel.xall;render()},
+meth:d=>{S.sel.meth=d.m;render()},mj:d=>{S.sel.mj=+d.j;render()},vj:d=>{S.sel.vj=+d.j;render()},
+dec:d=>{S.dec[d.j]=d.d;save();render()},decreset:()=>{S.dec={};save();render()},
+lock:()=>{const kept=decided();if(kept.length<3){toast('Keep at least 3 items.');return}S.final=kept;fx();save();render();toast('Final test locked: '+kept.length+' items')},
+chk:d=>{S.check[d.i]=!S.check[d.i];save();render()},saveinstr:()=>{S.instr=$('#instr').value.slice(0,1200);save();toast('Instructions saved')},
+norm:d=>{S.normSrc=d.v;save();render()},
+kfix:()=>{const j=+$('#kfItem').value,k=$('#kfKey').value;if(k===ITEMS[j].k)delete S.keyFix[j];else S.keyFix[j]=k;cache={};save();render();toast(ITEMS[j].id+' now keyed '+k+'. Everything has been re-scored.')},kreset:()=>{S.keyFix={};cache={};save();render()},
+savelinks:()=>{['formUrl','csvUrl'].forEach(k=>{const v=$('#'+k).value.trim();S[k]=/^https:\/\//.test(v)?v:''});save();toast('Links saved')},
+cpcode:()=>copy(formScript()),dlsess:()=>saveFile('build-a-test-session.json',JSON.stringify(S),'application/json'),
+resetq:()=>{if(!confirmReset())return;const keep={formUrl:S.formUrl,csvUrl:S.csvUrl};S=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);cache={};save();$('#modal').innerHTML='';render();toast('New quest started. Links kept.')},
+dlman:()=>saveFile((S.name||'test')+'-manual.html','<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(S.name)+' manual</title><style>body{font:16px/1.5 Calibri,Arial,sans-serif;color:#131F3C;max-width:900px;margin:30px auto;padding:0 20px}h1,h2{color:#1F3864;font-family:Georgia,serif}table{border-collapse:collapse;width:100%}td,th{border:1px solid #CBD6EA;padding:6px 8px;text-align:left}th{background:#1F3864;color:#fff}</style></head><body>'+manualBody()+'</body></html>','text/html'),
+print:()=>{document.body.classList.add('pm');try{window.print()}catch(e){toast('Printing is blocked here. Download the manual and print it from there.')}setTimeout(()=>document.body.classList.remove('pm'),1000)},
+cpman:()=>copy($('#manual').innerText)};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.tagName==='INPUT')return;const f=A[el.dataset.a];if(f){f(el.dataset,el,e)}});
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.a==='pctr'){S.pct=+el.value;const P=luParts(),h=$('#luHead'),v=$('#luAvs');if(h)h.innerHTML=P.head;if(v)v.innerHTML=P.avs;save()}
+ if(el.dataset.a==='raw'){S.sel.raw=+el.value;const nt=normTable(),P=nmParts(nt,rawX(nt));[['#nmHist','hist'],['#nmRaw','raw'],['#nmOut','out'],['#nmTbl','tbl']].forEach(([q,k])=>{const n=$(q);if(n)n.innerHTML=P[k]})}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.a==='pctr'){render();const r=$('[data-a=pctr]');if(r)r.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML)$('#modal').innerHTML=''});
+function confirmReset(){try{return window.confirm('Start a new quest? This clears all decisions and class responses (your links are kept).')}catch(e){return true}}
+document.addEventListener('change',async e=>{const el=e.target;if(el.dataset.a==='upload'&&el.files[0]){try{useCSV(await el.files[0].text(),'uploaded file');$('#modal').innerHTML=''}catch(err){toast(err.message)}}
+if(el.dataset.a==='loadsess'&&el.files[0]){try{const o=JSON.parse(await el.files[0].text());if(!o||typeof o!=='object'||!('lv' in o))throw new Error('Not a session file.');S=Object.assign(JSON.parse(JSON.stringify(DEF)),o);S.name=cleanName(S.name);cache={};save();$('#modal').innerHTML='';render();toast('Session loaded')}catch(err){toast(err.message)}}});
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#level-(\d+)$/);if(m)go(+m[1]);else if(location.hash==='#map')go(-1)});
+{const m=location.hash.match(/^#level-(\d+)$/);if(m)S.lv=Math.min(LV.length-1,+m[1]);}
+render();
+
+}
+</script>
+</body>
+</html>
