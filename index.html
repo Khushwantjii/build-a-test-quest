@@ -5,120 +5,175 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build-a-Test Quest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:#FBF9F4;--card:#FFFFFF;--ink:#131F3C;--soft:#4C5A72;--line:#E2DED4;--navy:#1F3864;--bar:#16274A;
---teal:#0E7C7B;--tealT:#E3F2F1;--amb:#9A5B00;--gold:#D29A2B;--ambT:#FBF1DE;--vio:#6B45A3;--vioT:#F1EBFA;
---cor:#C1443A;--corT:#FBEAE8;--grn:#2E7D4F;--grnT:#E4F2EA;--chk:rgba(193,68,58,.24);
---pc:var(--teal);--pcT:var(--tealT)}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1626;--card:#18213A;--ink:#E9EDF6;--soft:#AEB8CC;--line:#2C3756;--navy:#9DB4E8;
---teal:#47C1BF;--tealT:#123536;--amb:#E6B254;--ambT:#3A2C12;--vio:#B79BE6;--vioT:#2A2142;--cor:#F08A80;--corT:#3D1E1C;--grn:#6CCB94;--grnT:#16301F;--chk:rgba(240,138,128,.26)}}
+:root{color-scheme:light;
+--bg:#FFF8F1;--card:#FFFFFF;--ink:#2B2545;--soft:#665F82;--line:#ECE4F3;--navy:#5B48A8;--bar:#3E3270;
+--teal:#127567;--tealT:#DCF4EC;--amb:#B9541F;--gold:#E99A2C;--ambT:#FFE7D9;--vio:#6A4BC0;--vioT:#ECE5FF;
+--cor:#C93A52;--corT:#FFE3E8;--grn:#24804F;--grnT:#DDF3E5;--sky:#3274B8;--skyT:#DDEEFF;--chk:rgba(201,58,82,.16);
+--pc:var(--vio);--pcT:var(--vioT);
+--shadow:0 10px 28px rgba(91,72,168,.10),0 2px 6px rgba(91,72,168,.06);
+--squig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12' viewBox='0 0 36 12'%3E%3Cpath d='M1 6 Q9.5 0 18 6 T35 6' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:18px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0}
-h2{font-size:clamp(28px,3vw,44px)}h3{font-size:22px;font-family:Inter,Arial,sans-serif;font-weight:700;letter-spacing:0}
+html{background:var(--bg) radial-gradient(rgba(106,75,192,.13) 1.3px,transparent 1.6px) 0 0/28px 28px}
+html,body{min-height:100%;margin:0}
+body{color:var(--ink);font:18px/1.55 Nunito,'Segoe UI',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,'Segoe UI',sans-serif;line-height:1.1;margin:0;font-weight:700}
+h2{font-size:clamp(30px,3.1vw,46px);letter-spacing:-.005em}h3{font-size:22px;font-family:Nunito,'Segoe UI',sans-serif;font-weight:800}
+b,strong{font-weight:800}
 button,select,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:600}
-.btn{background:var(--card);border:1.5px solid var(--line)}
-.btn:hover{border-color:var(--navy)}
-label.btn{border-radius:12px;min-height:44px;padding:8px 16px;font-weight:600;cursor:pointer}
-.pri{background:var(--navy);color:var(--bg)}
-.pri:hover{filter:brightness(1.1)}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:8px 18px;font-weight:700;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+button:active{transform:translateY(1px) scale(.98)}
+.btn,label.btn{background:var(--card);border:2px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.btn:hover,label.btn:hover{border-color:var(--pc);transform:translateY(-1px)}
+label.btn{display:inline-flex;align-items:center;border-radius:999px;min-height:44px;padding:8px 18px;font-weight:700;cursor:pointer}
+.pri{background:linear-gradient(135deg,#8467E0,#5B48A8);color:#fff;box-shadow:0 6px 16px rgba(91,72,168,.30)}
+.pri:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(91,72,168,.36)}
 .ghost{background:transparent;color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(2vw,14px);background:var(--bar);color:#F4F1EA}
-.brand{font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px;margin-right:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+select{border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}
+
+/* soft shapes floating behind everything */
+.deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:58% 42% 55% 45%/48% 58% 42% 52%;opacity:.55;animation:float 22s ease-in-out infinite alternate}
+.b1{width:520px;height:460px;background:#FFDCCB;top:-160px;right:-140px}
+.b2{width:440px;height:420px;background:#CFF1E4;bottom:-170px;left:-150px;animation-duration:26s}
+.b3{width:300px;height:280px;background:#E6DCFF;top:42%;right:-120px;animation-duration:30s}
+.b4{width:260px;height:240px;background:#D8EAFF;top:22%;left:-110px;animation-duration:24s}
+.dood{position:absolute;opacity:.55}
+@keyframes float{from{transform:translate(0,0) rotate(0)}to{transform:translate(26px,-22px) rotate(10deg)}}
+.top,main,.doodlefoot{position:relative;z-index:1}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px max(2vw,14px) 13px;background:linear-gradient(100deg,#EDE6FF 0%,#E1EEFF 45%,#FFE6DA 100%);color:var(--ink);box-shadow:0 4px 18px rgba(91,72,168,.10)}
+.top::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:12px;background:#D9CCFF;-webkit-mask:var(--squig) repeat-x 0 0/36px 12px;mask:var(--squig) repeat-x 0 0/36px 12px;opacity:.9}
+.brand{font-family:'Baloo 2',Nunito,sans-serif;font-size:27px;font-weight:800;display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--bar)}
 .brand svg{flex:none}
-.top button{background:#22365F;color:#F4F1EA;min-height:40px;padding:6px 14px;font-size:16px}
-.top button:hover{background:#2D4577}
-.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:600}
+.top button{background:rgba(255,255,255,.72);color:var(--ink);min-height:40px;padding:6px 16px;font-size:16px;border:1.5px solid rgba(106,75,192,.16)}
+.top button:hover{background:#fff;transform:translateY(-1px)}
+.top button.active{background:var(--amb);color:#fff;border-color:var(--amb)}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700}
 .teams{display:flex;gap:6px;align-items:center}
-.team{display:flex;align-items:center;gap:6px;background:#22365F;border-radius:12px;padding:3px 4px 3px 12px;font-size:16px}.team button[data-a=teamm]{background:transparent;padding:2px 6px;opacity:.7}
-.team b{font-size:22px;min-width:28px;text-align:center}
-.team button{min-height:34px;padding:2px 10px;background:#3A5288}
-main{max-width:1480px;margin:0 auto;padding:18px max(2vw,14px) 40px}
-.lvhead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 16px}
-.lvnum{font-family:'Source Serif 4',Georgia,serif;font-size:56px;font-weight:700;line-height:.9;color:var(--pc)}
-.lvhead .tag{font-size:15px;font-weight:700;color:var(--pc);margin-bottom:4px}
-.lvhead p{margin:4px 0 0;color:var(--soft);max-width:72ch}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.team{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.72);border:1.5px solid rgba(106,75,192,.16);border-radius:999px;padding:3px 4px 3px 14px;font-size:16px;font-weight:700}
+.team b{font-size:22px;min-width:28px;text-align:center;font-family:'Baloo 2',Nunito,sans-serif;color:var(--bar)}
+.top .team button{min-height:34px;padding:2px 12px;background:linear-gradient(135deg,#8467E0,#5B48A8);color:#fff;border:0}
+.top .team button[data-a=teamm]{background:transparent;color:var(--soft);padding:2px 8px}
+
+main{max-width:1480px;margin:0 auto;padding:22px max(2vw,14px) 30px}
+
+/* level heading */
+.lvhead{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:6px 0 20px}
+.lvnum{position:relative;display:grid;place-items:center;flex:none;width:96px;height:92px;background:var(--pcT);color:var(--pc);border-radius:58% 42% 52% 48%/50% 56% 44% 50%;font-family:'Baloo 2',Nunito,sans-serif;font-size:56px;font-weight:800;line-height:1;box-shadow:inset 0 -6px 0 rgba(0,0,0,.04)}
+.lvnum::after{content:'✦';position:absolute;top:-6px;right:-8px;font-size:24px;color:var(--gold)}
+.lvhead .tag{display:inline-block;font-size:15px;font-weight:800;color:var(--pc);background:var(--pcT);border-radius:999px;padding:2px 12px;margin-bottom:6px}
+.lvhead h2::after{content:'';display:block;width:150px;height:12px;margin-top:4px;background:var(--pc);opacity:.55;-webkit-mask:var(--squig) repeat-x 0 0/36px 12px;mask:var(--squig) repeat-x 0 0/36px 12px}
+.lvhead p{margin:6px 0 0;color:var(--soft);max-width:72ch}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
 .layout.full{grid-template-columns:minmax(0,1fr)}
-.notes{background:var(--pcT);border-radius:16px;padding:16px 18px;position:sticky;top:80px}
-.notes h3{color:var(--pc);font-size:17px;margin-bottom:6px}
-.notes ul{margin:0;padding-left:20px}.notes li{margin:6px 0;font-size:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+/* teaching notes as a taped sticky note */
+.notes{position:sticky;top:92px;background:var(--pcT);border-radius:6px 20px 20px 20px;padding:22px 20px 16px;transform:rotate(-.7deg);box-shadow:var(--shadow)}
+.notes::before{content:'';position:absolute;top:-11px;left:50%;width:96px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.7);border:1px solid rgba(106,75,192,.12);border-radius:4px}
+.notes h3{color:var(--pc);font-size:18px;margin-bottom:6px}
+.notes h3::before{content:'✎ '}
+.notes ul{margin:0;padding-left:20px}.notes li{margin:7px 0;font-size:16px}
+.notes li::marker{color:var(--pc)}
+
+.card{background:var(--card);border:1.5px solid #EFE8F7;border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.stack>*+*{margin-top:16px}
-.foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.stack>*+*{margin-top:18px}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
 .muted{color:var(--soft)}.small{font-size:15px}
-.big{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(40px,5vw,72px);font-weight:700;line-height:1}
-.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.big{font-family:'Baloo 2',Nunito,sans-serif;font-size:clamp(42px,5vw,76px);font-weight:800;line-height:1;color:var(--bar)}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800}
 .ok{background:var(--grnT);color:var(--grn)}.bad{background:var(--corT);color:var(--cor)}.mid{background:var(--ambT);color:var(--amb)}.info{background:var(--vioT);color:var(--vio)}
-.hl{font-weight:700;color:var(--pc);text-decoration:underline;text-underline-offset:3px}
-.warn{background:var(--corT);border-radius:14px;padding:12px 16px;color:var(--ink)}
-.good{background:var(--grnT);border-radius:14px;padding:12px 16px}
+.hl{font-weight:800;color:var(--pc);background:linear-gradient(transparent 62%,var(--pcT) 62%);padding:0 2px}
+.warn{background:var(--corT);border-radius:18px;padding:12px 16px;color:var(--ink);border:1.5px dashed rgba(201,58,82,.35)}
+.good{background:var(--grnT);border-radius:18px;padding:12px 16px;border:1.5px dashed rgba(36,128,79,.3)}
 .items{display:flex;flex-wrap:wrap;gap:8px}
-.it{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:48px;padding:6px 14px;font-weight:700}
+.it{background:var(--card);border:2px solid var(--line);border-radius:999px;min-height:48px;padding:6px 16px;font-weight:800;box-shadow:0 2px 0 var(--line)}
 .it.sel{border-color:var(--pc);background:var(--pcT)}
-.it.on{background:var(--pc);color:var(--bg);border-color:var(--pc)}
+.it.on{background:var(--pc);color:#fff;border-color:var(--pc);box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .it.ko{opacity:.45;text-decoration:line-through}
-table{border-collapse:collapse;width:100%}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:16px}
-th{font-size:14px;color:var(--soft);font-weight:700}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th,td{padding:9px 10px;border-bottom:1.5px solid var(--line);text-align:left;font-size:16px}
+th{font-size:14px;color:var(--soft);font-weight:800}
+tbody tr:hover td{background:rgba(236,229,255,.35)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
-svg text{font-family:Inter,Arial,sans-serif}
+svg text{font-family:Nunito,'Segoe UI',Arial,sans-serif;font-weight:600}
 .fig svg{width:100%;height:auto;display:block}
-.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0;font-weight:500}
-.opt.on{border-color:var(--pc);background:var(--pcT);font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px;margin:8px 0;font-weight:600;box-shadow:0 2px 0 var(--line)}
+.opt:hover{border-color:var(--pc)}
+.opt.on{border-color:var(--pc);background:var(--pcT);font-weight:800}
 .fb{font-size:16px;margin-top:6px}
-.map{display:grid;gap:18px}
+
+/* quest map */
+.map{display:grid;gap:22px}
 .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.node{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:200px;min-height:120px;text-align:left;border-radius:16px;padding:14px;background:var(--card);border:2px solid var(--line)}
-.node .k{font-family:'Source Serif 4',Georgia,serif;font-size:34px;font-weight:700;line-height:1}
+.clsh{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--pc);background:var(--pcT);border-radius:999px;padding:4px 16px 4px 8px;margin:0 0 12px}
+.node{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:205px;min-height:132px;text-align:left;border-radius:24px;padding:14px 14px 14px;background:linear-gradient(var(--pcT),var(--pcT)) top/100% 10px no-repeat,var(--card);border:2px solid #EFE8F7;box-shadow:var(--shadow)}
+.node:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--pc)}
+.node .k{display:grid;place-items:center;width:52px;height:48px;margin-top:4px;background:var(--pcT);color:var(--pc);border-radius:58% 42% 52% 48%/50% 56% 44% 50%;font-family:'Baloo 2',Nunito,sans-serif;font-size:30px;font-weight:800;line-height:1}
 .node.done{background:var(--pcT);border-color:var(--pc)}
-.node small{color:var(--soft);font-weight:500}
-.ribbon{border-radius:18px;padding:16px 20px;color:#fff}
-.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:#E2DED4;color:#131F3C;transition:background .4s,transform .4s}
-.av.u{background:#2E7D4F;color:#fff}.av.l{background:#C1443A;color:#fff}
+.node.done .k{background:#fff}
+.node.done::after{content:'✓';position:absolute;top:-10px;right:-8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#fff;font-weight:900;font-size:18px;box-shadow:0 4px 10px rgba(0,0,0,.15);transform:rotate(8deg)}
+.node small{color:var(--soft);font-weight:600}
+
+.ribbon{position:relative;overflow:hidden;border-radius:28px;padding:26px 28px;color:var(--ink);background:linear-gradient(120deg,#E8DFFF 0%,#FFE1D2 55%,#D6F3E8 100%);box-shadow:var(--shadow)}
+.ribbon h2{color:var(--bar)!important}
+.ribbon p{color:#4A4366!important;position:relative}
+.ribbon::after{content:'';position:absolute;right:18px;top:14px;width:170px;height:120px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 120'%3E%3Cpath d='M30 20l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23E99A2C'/%3E%3Ccircle cx='120' cy='30' r='16' fill='none' stroke='%236A4BC0' stroke-width='4' stroke-dasharray='6 7'/%3E%3Cpath d='M70 92 q12-16 24 0 t24 0 t24 0' fill='none' stroke='%23127567' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M150 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23C93A52'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.8}
+
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#ECE5FF;color:var(--ink);transition:background .4s,transform .4s;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.avs .av:nth-child(6n+1){background:#FFE1D2}.avs .av:nth-child(6n+2){background:#DCF4EC}.avs .av:nth-child(6n+3){background:#ECE5FF}
+.avs .av:nth-child(6n+4){background:#DDEEFF}.avs .av:nth-child(6n+5){background:#FFF0C9}.avs .av:nth-child(6n){background:#FFE3EC}
+.avs .av.u{background:#24804F;color:#fff}.avs .av.l{background:#C93A52;color:#fff}
 .avs{display:flex;flex-wrap:wrap;gap:8px}
 .bubble{animation:pop .5s cubic-bezier(.2,.9,.2,1.2) both}
 @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
-.bars .r{display:grid;grid-template-columns:70px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:5px 0}
-.bars .t{height:26px;background:var(--line);border-radius:8px;overflow:hidden}
-.bars .f{height:100%;border-radius:8px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.bars .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.modal{position:fixed;inset:0;background:rgba(10,16,30,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow:auto}
-.sheet{background:var(--bg);border-radius:20px;max-width:1000px;width:100%;padding:24px}
-pre{background:#101827;color:#E6EDF7;border-radius:12px;padding:14px;font-size:13px;max-height:320px;overflow:auto;white-space:pre}
-textarea,input[type=text],input[type=url]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:16px}
+.bars .r{display:grid;grid-template-columns:70px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:6px 0}
+.bars .t{height:26px;background:#F3EEFA;border-radius:999px;overflow:hidden}
+.bars .f{height:100%;border-radius:999px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bars .v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.modal{position:fixed;inset:0;background:rgba(43,37,69,.45);backdrop-filter:blur(3px);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow:auto}
+.sheet{background:var(--bg);border-radius:28px;max-width:1000px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(43,37,69,.3)}
+pre{background:#2B2545;color:#F1ECFF;border-radius:16px;padding:14px;font-size:13px;max-height:320px;overflow:auto;white-space:pre}
+textarea,input[type=text],input[type=url]{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card);font-size:16px}
+textarea:focus,input[type=text]:focus,input[type=url]:focus{border-color:var(--pc);outline:0}
 input[type=range]{width:100%;accent-color:var(--pc);height:36px}
-.paper{background:#fff;color:#131F3C;border-radius:8px;padding:clamp(18px,4vw,56px);box-shadow:0 2px 18px rgba(0,0,0,.12);max-width:900px;margin:0 auto}
+.paper{background:#fff;color:#131F3C;border-radius:10px;padding:clamp(18px,4vw,56px);box-shadow:0 10px 34px rgba(91,72,168,.16);max-width:900px;margin:0 auto;font-family:Nunito,Arial,sans-serif}
 .paper h1{font-size:34px;color:#1F3864}.paper h2{font-size:24px;color:#1F3864;margin-top:26px}
+.paper h2::after{display:none}
 .paper table th{color:#4C5A72}.paper td,.paper th{border-color:#E2DED4}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--bar);color:#fff;padding:12px 20px;border-radius:14px;z-index:70;font-weight:600;max-width:90vw}
-.keypanel{background:var(--ambT);border:2px dashed var(--gold);border-radius:16px;padding:14px 18px;margin-bottom:16px}
-.cellgrid{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:8px}
-.cell{min-height:92px;border:2px dashed var(--line);border-radius:14px;padding:8px;background:var(--card);text-align:left;font-weight:500;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-.cell.tgt{border-color:var(--pc)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--bar);color:#fff;padding:12px 22px;border-radius:999px;z-index:70;font-weight:700;max-width:90vw;box-shadow:0 10px 30px rgba(43,37,69,.3)}
+.keypanel{position:relative;background:#FFF4D6;border:2px dashed var(--gold);border-radius:20px;padding:14px 18px;margin-bottom:18px}
+.cellgrid{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:10px}
+.cell{min-height:92px;border:2px dashed #DCD2EC;border-radius:18px;padding:8px;background:var(--card);text-align:left;font-weight:600;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.cell.tgt{border-color:var(--pc);background:var(--pcT)}
 .cell b{font-size:14px;color:var(--soft)}
-.mini{font-size:13px;padding:2px 8px;border-radius:8px;background:var(--pcT);font-weight:700}
+.mini{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--pcT);font-weight:800}
 .shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.notes{position:static}}
-@media (max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}.cellgrid{grid-template-columns:minmax(0,1fr)}.node{width:100%}.lvnum{font-size:40px}body{font-size:17px}}
+.doodlefoot{max-width:1480px;height:46px;margin:0 auto 18px;padding:0 max(2vw,14px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='46' viewBox='0 0 300 46'%3E%3Cpath d='M10 23 q15-14 30 0 t30 0 t30 0' fill='none' stroke='%23C9B8F5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M140 13l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23F4C27A'/%3E%3Ccircle cx='185' cy='23' r='7' fill='none' stroke='%239ADBC6' stroke-width='3'/%3E%3Cpath d='M215 23 q15-14 30 0 t30 0' fill='none' stroke='%23FFB79A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/300px 46px;opacity:.9}
+@media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.notes{position:static;transform:none}}
+@media (max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}.cellgrid{grid-template-columns:minmax(0,1fr)}.node{width:100%}.lvnum{width:70px;height:66px;font-size:40px}body{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{.top,.foot,.notes,.noprint,.keypanel,.toast,#modal{display:none!important}body{background:#fff}.paper{box-shadow:none;padding:0;max-width:none}body.pm .lvhead{display:none!important}body.pm .layout{display:block}}
+@media print{.top,.foot,.notes,.noprint,.keypanel,.toast,#modal,.deco,.doodlefoot{display:none!important}html,body{background:#fff}.paper{box-shadow:none;padding:0;max-width:none}body.pm .lvhead{display:none!important}body.pm .layout{display:block}}
 </style>
 </head>
 <body>
+<div class="deco" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<svg class="dood" style="bottom:150px;left:3vw" width="46" height="46" viewBox="0 0 46 46"><path d="M23 4l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="none" stroke="#E99A2C" stroke-width="3" stroke-linejoin="round"/></svg>
+<svg class="dood" style="bottom:90px;right:3vw" width="70" height="40" viewBox="0 0 70 40"><path d="M4 20 q8-14 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#9ADBC6" stroke-width="4" stroke-linecap="round"/></svg>
+<svg class="dood" style="top:58%;left:1.5vw" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#C9B8F5" stroke-width="4" stroke-dasharray="7 7"/></svg>
+<svg class="dood" style="top:150px;right:2vw" width="34" height="34" viewBox="0 0 34 34"><path d="M17 4v26M4 17h26" stroke="#FFB79A" stroke-width="4" stroke-linecap="round"/></svg></div>
 <header class="top">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="22" height="28" rx="4" fill="#FBF9F4"/><circle cx="12" cy="13" r="2" fill="#16274A"/><circle cx="20" cy="13" r="2" fill="#16274A"/><path d="M11 19q5 4 10 0" stroke="#16274A" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="25" cy="24" r="6" fill="none" stroke="#D29A2B" stroke-width="3"/><path d="M29 28l4 4" stroke="#D29A2B" stroke-width="3" stroke-linecap="round"/></svg>Build-a-Test Quest</div>
+  <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c9 0 17 6 17 16s-7 18-17 18S3 30 3 20 11 3 20 3z" fill="#FFE1D2"/><rect x="10" y="8" width="18" height="23" rx="5" fill="#fff" stroke="#6A4BC0" stroke-width="2.2"/><circle cx="16" cy="16" r="1.8" fill="#3E3270"/><circle cx="22" cy="16" r="1.8" fill="#3E3270"/><path d="M15 21q4 3.4 8 0" stroke="#3E3270" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="28" cy="27" r="5.5" fill="#DCF4EC" stroke="#127567" stroke-width="2.6"/><path d="M32 31l4 4" stroke="#127567" stroke-width="2.8" stroke-linecap="round"/><path d="M33 6l1.2 2.8 2.8 1.2-2.8 1.2L33 14l-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#E99A2C"/></svg>Build-a-Test Quest</div>
   <button data-a="map">Level map</button>
   <button id="srcChip" data-a="src">Demo class</button>
   <div class="teams"><div class="team">Left <button data-a="teamm" data-t="L" aria-label="Take a point from left team">−</button><b id="tL">0</b><button data-a="team" data-t="L" aria-label="Point to left team">+1</button></div><div class="team">Right <button data-a="teamm" data-t="R" aria-label="Take a point from right team">−</button><b id="tR">0</b><button data-a="team" data-t="R" aria-label="Point to right team">+1</button></div></div>
@@ -126,6 +181,7 @@ input[type=range]{width:100%;accent-color:var(--pc);height:36px}
   <button data-a="setup">Setup</button>
 </header>
 <main id="app"></main>
+<div class="doodlefoot" aria-hidden="true"></div>
 <canvas id="fx"></canvas>
 <div id="modal"></div>
 <script>
@@ -2532,7 +2588,7 @@ async function fetchResponses(quiet){
  catch(e){if(!quiet)toast('Could not read the sheet ('+e.message+'). Check that it is shared as “Anyone with the link: Viewer” or published as CSV, or download it as CSV and use Upload.')}}
 
 /* ================= CHART HELPERS ================= */
-function scatter(xs,ys,o){const W=1000,H=o.h||560,m={l:84,r:24,t:40,b:72},xr=o.xr,yr=o.yr,X=v=>m.l+(v-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r),Y=v=>H-m.b-(v-yr[0])/(yr[1]-yr[0])*(H-m.t-m.b);let s='';
+function scatter(xs,ys,o){const W=o.w||1000,H=o.h||560,m={l:84,r:24,t:40,b:72},xr=o.xr,yr=o.yr,X=v=>m.l+(v-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r),Y=v=>H-m.b-(v-yr[0])/(yr[1]-yr[0])*(H-m.t-m.b);let s='';
 (o.bands||[]).forEach(b=>s+=`<rect x="${m.l}" y="${Y(b[1])}" width="${W-m.l-m.r}" height="${Y(b[0])-Y(b[1])}" fill="${b[2]}"/>`);
 (o.vl||[]).forEach(v=>s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--soft)" stroke-dasharray="8 7" stroke-width="2"/>`);
 s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="2"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="2"/>`;
@@ -2541,12 +2597,12 @@ s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--in
 s+=`<text x="${(W+m.l)/2}" y="${H-8}" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">${o.xl}</text><text x="${m.l}" y="${m.t-6}" font-size="26" font-weight="700" fill="var(--ink)">${o.yl}</text>`;
 xs.forEach((x,i)=>{const lab=o.labels?o.labels[i]:'';s+=`<g><circle cx="${X(x)}" cy="${Y(ys[i])}" r="${lab?24:10}" fill="${o.col?o.col(i):'var(--vio)'}" fill-opacity="${lab?1:.65}" stroke="var(--card)" stroke-width="2"/>${lab?`<text x="${X(x)}" y="${Y(ys[i])+6}" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">${esc(lab)}</text>`:''}</g>`});
 if(o.line)s+=o.line(X,Y);return`<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.alt||'chart')}">${s}</svg></div>`}
-function hist(tot,k,o={}){const W=1000,H=o.h||380,m={l:50,r:20,t:20,b:62},fr=Array(k+1).fill(0);tot.forEach(t=>fr[t]++);const mx=Math.max(...fr,1),bw=(W-m.l-m.r)/(k+1);let s='';
+function hist(tot,k,o={}){const W=o.w||1000,H=o.h||380,m={l:50,r:20,t:20,b:62},fr=Array(k+1).fill(0);tot.forEach(t=>fr[t]++);const mx=Math.max(...fr,1),bw=(W-m.l-m.r)/(k+1);let s='';
 fr.forEach((f,x)=>{const h=(H-m.t-m.b)*f/mx;s+=`<rect x="${m.l+x*bw+3}" y="${H-m.b-h}" width="${bw-6}" height="${h}" rx="5" fill="${o.hi===x?'var(--gold)':(o.col||'var(--vio)')}" fill-opacity="${o.hi===x?1:.8}"/><text x="${m.l+x*bw+bw/2}" y="${H-m.b+28}" text-anchor="middle" font-size="24" fill="var(--soft)">${x}</text>`});
 if(o.curve&&tot.length>2){const mu=mean(tot),sd=sdv(tot)||1;let d='';for(let i=0;i<=100;i++){const x=-0.5+i*(k+1)/100,y=tot.length*Math.exp(-((x-mu)**2)/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI));d+=(i?'L':'M')+(m.l+(x+.5)*bw).toFixed(1)+' '+(H-m.b-(H-m.t-m.b)*y/mx).toFixed(1)}s+=`<path d="${d}" fill="none" stroke="var(--navy)" stroke-width="4"/>`}
 s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="2"/><text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">Total score</text>`;return`<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Histogram of total scores">${s}</svg></div>`}
 function gauge(v,label){const a=isNaN(v)?0:Math.max(0,Math.min(1,v)),ang=Math.PI*(1-a),x=150+110*Math.cos(ang),y=150-110*Math.sin(ang),col=a>=.7?'var(--grn)':a>=.5?'var(--gold)':'var(--cor)';
-return`<svg viewBox="0 0 300 190" style="width:100%;max-width:300px" role="img" aria-label="${esc(label)} ${f2(v)}"><path d="M40 150 A110 110 0 0 1 260 150" fill="none" stroke="var(--line)" stroke-width="26" stroke-linecap="round"/><path d="M40 150 A110 110 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="26" stroke-linecap="round"/><text x="150" y="140" text-anchor="middle" font-size="52" font-weight="700" fill="var(--ink)" font-family="Source Serif 4,Georgia,serif">${f2(v)}</text><text x="150" y="180" text-anchor="middle" font-size="18" fill="var(--soft)">${esc(label)}</text></svg>`}
+return`<svg viewBox="0 0 300 190" style="width:100%;max-width:300px" role="img" aria-label="${esc(label)} ${f2(v)}"><path d="M40 150 A110 110 0 0 1 260 150" fill="none" stroke="var(--line)" stroke-width="26" stroke-linecap="round"/><path d="M40 150 A110 110 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="26" stroke-linecap="round"/><text x="150" y="140" text-anchor="middle" font-size="52" font-weight="700" fill="var(--ink)" font-family="Baloo 2,Nunito,sans-serif">${f2(v)}</text><text x="150" y="180" text-anchor="middle" font-size="18" fill="var(--soft)">${esc(label)}</text></svg>`}
 function qrSvg(u){try{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:4,margin:4,scalable:true,alt:'QR code for the test link'})}catch(e){return''}}
 const itemChips=(act,selJ,opts={})=>`<div class="items">${ITEMS.map((it,j)=>`<button class="it ${selJ===j?'on':''} ${opts.dim&&opts.dim(j)?'ko':''}" data-a="${act}" data-j="${j}">${it.id}</button>`).join('')}</div>`;
 const smallN=()=>resp().length<50?`<p class="warn small"><b>Small sample (n = ${resp().length}).</b> With fewer than about 50 people, these statistics jump around a lot. Compare with the demo class to see the stable pattern.</p>`:'';
@@ -2557,7 +2613,7 @@ const LV=[];
 const L=(cls,id,title,tag,intro,notes,body)=>LV.push({cls,id,title,tag,intro,notes,body});
 L('A','mission','Mission briefing','Class A · Planning and tryout','Today we are psychometricians. We will turn 16 rough draft items into a polished 10-item test, then give it norms and a manual.',
 ['Read the mission aloud. Split the room into Left and Right teams for prediction points.','Hint that some of the 16 items are broken on purpose. Nobody knows which, yet.','Each class covers one row of the map: A planning, B item analysis, C standardisation.'],()=>`
-<div class="ribbon" style="background:linear-gradient(135deg,#16274A,#24407A)"><h2 style="color:#fff">Mission: build the ${esc(S.name)}-10</h2><p style="font-size:20px;max-width:70ch;margin:10px 0 0;color:#DDE5F3">A short test of <b>reasoning</b> and <b>psychology know-how</b> for M.A. students. We start with a 16-item draft, try it out on ourselves, let the statistics expose the weak items, and finish with a standardised test, a norm table and a manual.</p></div>
+<div class="ribbon"><h2>Mission: build the ${esc(S.name)}-10</h2><p style="font-size:20px;max-width:64ch;margin:10px 0 0">A short test of <b>reasoning</b> and <b>psychology know-how</b> for M.A. students. We start with a 16-item draft, try it out on ourselves, let the statistics expose the weak items, and finish with a standardised test, a norm table and a manual.</p></div>
 <div class="grid3" style="margin-top:16px">
 <div class="card"><span class="pill" style="background:var(--tealT);color:var(--teal)">Class A</span><h3 style="margin-top:8px">Plan and try out</h3><p class="muted">Decide what we measure, draw the blueprint, fix badly written items, and take the draft test.</p></div>
 <div class="card"><span class="pill" style="background:var(--ambT);color:var(--amb)">Class B</span><h3 style="margin-top:8px">Item analysis</h3><p class="muted">Difficulty, discrimination five ways, distractors, and the keep / revise / drop decisions.</p></div>
@@ -2629,7 +2685,7 @@ return`${smallN()}<div class="card"><div class="row">${METH.map(x=>`<button clas
 <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Item</th>${METH.map(x=>`<th class="n" style="${x[0]===m?'color:var(--pc)':''}">${x[1]}</th>`).join('')}<th>Verdict</th></tr></thead><tbody>
 ${ord.map(x=>`<tr><td><b>${ITEMS[x.j].id}</b></td>${METH.map(y=>`<td class="n" style="${cc(x[y[0]])};${y[0]===m?'font-weight:700':''}">${f2(x[y[0]])}</td>`).join('')}<td><span class="pill ${band(x.D)[1]}">${band(x.D)[0]}</span></td></tr>`).join('')}</tbody></table></div></div>
 <div class="grid2" style="margin-top:16px"><div class="card"><h3>Empirical item curve</h3><p class="muted small">Proportion correct in five score groups, lowest to highest. Tap an item.</p>${itemChips('mj',j)}
-${scatter([],[],{h:420,xr:[.5,5.5],yr:[0,1],xt:[1,2,3,4,5],xf:v=>['Lowest','','Middle','','Highest'][v-1],yt:[0,.5,1],yf:f2,xl:'Score group',yl:'Proportion correct',line,alt:'Empirical item curve'})}</div>
+${scatter([],[],{w:620,h:500,xr:[.5,5.5],yr:[0,1],xt:[1,2,3,4,5],xf:v=>['Lowest','','Middle','','Highest'][v-1],yt:[0,.5,1],yf:f2,xl:'Score group',yl:'Proportion correct',line,alt:'Empirical item curve'})}</div>
 <div class="card"><h3>${ITEMS[j].id}: <span class="pill ${verdict[1]}">${verdict[0]}</span></h3><p class="muted">${esc(ITEMS[j].stem)}</p><ul><li><b>Rising</b>: stronger people succeed more. That is discrimination.</li><li><b>Flat</b>: everyone has the same chance. The item tells us nothing.</li><li><b>Falling</b>: weaker people do better. Check the key or the wording.</li></ul><p class="good small">Item Response Theory fits a smooth S-shaped curve to exactly this pattern: the item characteristic curve.</p></div></div>`});
 L('B','distractors','Distractor detective','Item analysis · Distractor analysis','Are the wrong options doing their job? A good distractor attracts the lower group.',
 ['Predict first: which option of K1 did nobody choose?','Danger sign: a wrong option that the upper group prefers. That points to a miskey or an ambiguity.','A dead distractor turns a 4-option item into a 3-option one, which raises guessing.'],()=>{const a=analyse(resp(),ALL,S.pct),j=S.sel.vj??8,s=a.it[j],K=keys()[j],mx=Math.max(1,...L4.map(l=>Math.max(s.ou[l],s.ol[l]))),dd=deadOpt(a,j),dg=danger(a,j);
@@ -2659,8 +2715,8 @@ L('C','validity','Validity evidence','Standardisation · Validity','Validity is 
 ['Content: does the final test still cover the blueprint?','Criterion: a self-rating is a weak criterion. Ask what a better one would be (an exam mark, a teacher rating).','Internal structure: reasoning and know-how should be related, but not identical.'],()=>{const fi=finalIdx(),f=analyse(resp(),fi,S.pct),rc=cor(f.tot,f.rating),rs=cor(f.rT,f.kT),cov=Object.values(CELLS).flat().map(([c,n])=>[n,fi.filter(j=>ITEMS[j].cell===c).length]);
 const jit=i=>((i*37)%11-5)/30;
 return`${smallN()}<div class="card"><h3>Content evidence</h3><p class="muted small">Final items per blueprint cell</p><div class="bars">${cov.map(([n,c])=>`<div class="r" style="grid-template-columns:150px minmax(0,1fr) 30px"><span class="small">${n}</span><div class="t"><div class="f" style="width:${c/3*100}%;background:var(--pc)"></div></div><span class="v">${c}</span></div>`).join('')}</div>${cov.some(x=>!x[1])?'<p class="warn small">A cell is empty: content coverage has a hole.</p>':'<p class="good small">Every cell is still covered.</p>'}</div>
-<div class="grid2" style="margin-top:16px"><div class="card"><h3>Criterion evidence</h3>${scatter(f.tot.map((t,i)=>t+jit(i)),f.rating.map((r,i)=>r+jit(i+3)),{h:420,xr:[-.5,fi.length+.5],yr:[0,11.5],xt:[0,Math.round(fi.length/2),fi.length],yt:[1,5,10],xl:'Test score',yl:'Self-rating',alt:'Test score against self-rating'})}<p style="font-size:22px;margin:4px 0">r = <b>${f2(rc)}</b></p><p class="small muted">${rc>.3?'A moderate positive link: some criterion evidence.':'A weak link. With a weak criterion and a small sample, that is not surprising.'}</p></div>
-<div class="card"><h3>Internal structure</h3>${scatter(f.rT.map((t,i)=>t+jit(i)),f.kT.map((r,i)=>r+jit(i+5)),{h:420,xr:[-.5,fi.filter(j=>ITEMS[j].sec==='R').length+.5],yr:[-.5,fi.filter(j=>ITEMS[j].sec==='K').length+1.2],xt:[0,fi.filter(j=>ITEMS[j].sec==='R').length],yt:[0,fi.filter(j=>ITEMS[j].sec==='K').length],xl:'Reasoning part',yl:'Know-how part',col:()=>'var(--teal)',alt:'Reasoning part against know-how part'})}<p style="font-size:22px;margin:4px 0">r = <b>${f2(rs)}</b></p><p class="small muted">${rs>.7?'Very high: the two parts may be measuring one thing.':rs>.2?'Related but distinct: two parts of one test, as planned.':'Barely related: should they be scored as one total?'}</p></div></div>`});
+<div class="grid2" style="margin-top:16px"><div class="card"><h3>Criterion evidence</h3>${scatter(f.tot.map((t,i)=>t+jit(i)),f.rating.map((r,i)=>r+jit(i+3)),{w:640,h:540,xr:[-.5,fi.length+.5],yr:[0,11.5],xt:[0,Math.round(fi.length/2),fi.length],yt:[1,5,10],xl:'Test score',yl:'Self-rating',alt:'Test score against self-rating'})}<p style="font-size:22px;margin:4px 0">r = <b>${f2(rc)}</b></p><p class="small muted">${rc>.3?'A moderate positive link: some criterion evidence.':'A weak link. With a weak criterion and a small sample, that is not surprising.'}</p></div>
+<div class="card"><h3>Internal structure</h3>${scatter(f.rT.map((t,i)=>t+jit(i)),f.kT.map((r,i)=>r+jit(i+5)),{w:640,h:540,xr:[-.5,fi.filter(j=>ITEMS[j].sec==='R').length+.5],yr:[-.5,fi.filter(j=>ITEMS[j].sec==='K').length+1.2],xt:[0,fi.filter(j=>ITEMS[j].sec==='R').length],yt:[0,fi.filter(j=>ITEMS[j].sec==='K').length],xl:'Reasoning part',yl:'Know-how part',col:()=>'var(--teal)',alt:'Reasoning part against know-how part'})}<p style="font-size:22px;margin:4px 0">r = <b>${f2(rs)}</b></p><p class="small muted">${rs>.7?'Very high: the two parts may be measuring one thing.':rs>.2?'Related but distinct: two parts of one test, as planned.':'Barely related: should they be scored as one total?'}</p></div></div>`});
 const CHK=['Instructions read aloud word for word','Same time limit: 20 minutes','Same answer format: one option per question','Quiet room, no discussion or help','Same order of items for everyone','Same scoring key, applied mechanically'];
 const defInstr=()=>'This is a short test of reasoning and psychology knowledge. Read each question and choose the ONE best answer. There is no negative marking, so answer every question. Do not discuss your answers. You have 20 minutes. Use a nickname, not your real name.';
 L('C','standard','Standardisation','Standardisation · Conditions and sample','A standardised test is given, scored and interpreted the same way for everyone, against a suitable reference group.',
@@ -2671,7 +2727,7 @@ return`<div class="grid2"><div class="card"><h3>Uniform conditions</h3>${CHK.map
 <div class="row" style="margin-top:12px"><button class="it ${S.normSrc==='class'?'on':''}" data-a="norm" data-v="class" ${c?'':'disabled'}>Use our class</button><button class="it ${S.normSrc==='demo'?'on':''}" data-a="norm" data-v="demo">Use demo group</button></div></div>
 <div class="card"><h3>A good standardisation sample is…</h3><ul><li><b>Large</b>: hundreds, not dozens.</li><li><b>Representative</b> of the people who will take the test (colleges, regions, language, gender).</li><li><b>Recent</b>: norms go out of date.</li><li><b>Tested under the standard conditions</b> on the left.</li></ul></div></div></div>`});
 function nmParts(nt,x){const row=nt.rows[x];return{
-hist:hist(nt.tot,nt.k,{h:330,curve:1,hi:x,col:'var(--vio)'}),
+hist:hist(nt.tot,nt.k,{w:620,h:400,curve:1,hi:x,col:'var(--vio)'}),
 raw:`Raw score <b style="font-size:28px">${x}</b> / ${nt.k}`,
 out:`<div class="grid3" style="margin-top:10px">${[['Percentile rank',f1(row.pr)],['z score',f2(row.z)],['T score',f1(row.T)],['Stanine',row.st],['Sten',row.sten],['Frequency',row.f]].map(([a,b])=>`<div style="background:var(--pcT);border-radius:14px;padding:10px"><div class="small muted">${a}</div><div style="font-size:30px;font-weight:700">${b}</div></div>`).join('')}</div>
 <p class="small" style="margin-top:10px">A raw score of ${x} is better than about <b>${Math.round(row.pr)}%</b> of the norm group.</p>`,
@@ -2703,12 +2759,13 @@ return`<h1>${nm}: Test manual</h1><p>Constructed by M.A. Psychology, Semester II
 
 /* ================= SHELL ================= */
 const CLS={A:['var(--teal)','var(--tealT)','Class A · Planning and tryout'],B:['var(--amb)','var(--ambT)','Class B · Item analysis'],C:['var(--vio)','var(--vioT)','Class C · Standardisation']};
+const ICON={A:'<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 20l2-6L17 4l5 5-10 10-6 2z" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 6l5 5" stroke="currentColor" stroke-width="2.2"/></svg>',B:'<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="#fff" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',C:'<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 4h12v5a6 6 0 01-12 0z" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 6H4a3 3 0 003 4M19 6h3a3 3 0 01-3 4M13 15v4M9 22h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>'};
 function mapView(){return`<div class="lvhead"><div><h2>The quest map</h2><p>Sixteen levels across three classes. Tap any level to jump in.</p></div></div>
-<div class="map">${['A','B','C'].map(c=>`<div><p style="font-weight:700;color:${CLS[c][0]};margin:0 0 8px">${CLS[c][2]}</p><div class="row">${LV.map((l,i)=>l.cls!==c?'':`<button class="node ${S.done[i]?'done':''}" style="--pc:${CLS[c][0]};--pcT:${CLS[c][1]}" data-a="go" data-i="${i}"><span class="k" style="color:${CLS[c][0]}">${i}</span><b>${l.title}</b><small>${S.done[i]?'Completed':l.tag.split('·')[1]||''}</small></button>`).join('')}</div></div>`).join('')}</div>
+<div class="map">${['A','B','C'].map(c=>`<div><p class="clsh" style="--pc:${CLS[c][0]};--pcT:${CLS[c][1]}">${ICON[c]}<span>${CLS[c][2]}</span></p><div class="row">${LV.map((l,i)=>l.cls!==c?'':`<button class="node ${S.done[i]?'done':''}" style="--pc:${CLS[c][0]};--pcT:${CLS[c][1]}" data-a="go" data-i="${i}"><span class="k">${i}</span><b>${l.title}</b><small>${S.done[i]?'Completed':l.tag.split('·')[1]||''}</small></button>`).join('')}</div></div>`).join('')}</div>
 <div class="card" style="margin-top:20px"><h3>Data in use</h3><p>All statistics use ${src()}. ${S.classResp.length?'':'Collect your class’s answers in Level 4, or keep using the demo class.'}</p><div class="row"><button class="btn" data-a="setup">Setup and Google Form</button></div></div>`}
 function keyPanel(){if(!showKey)return'';const a=analyse(resp(),ALL,S.pct);return`<div class="keypanel"><h3>Teacher key (hide before showing the class)</h3>${ITEMS.map((it,j)=>it.pl?`<p class="small" style="margin:6px 0"><b>${it.id}</b> · ${PLANT[it.pl]} <span class="muted">(now p = ${f2(a.it[j].p)}, D = ${f2(a.it[j].D)})</span></p>`:'').join('')}
 <div class="row" style="margin-top:8px"><span class="small"><b>Fix a key:</b></span><select id="kfItem" aria-label="Item">${ITEMS.map((it,j)=>`<option value="${j}" ${it.pl==='miskey'?'selected':''}>${it.id}</option>`).join('')}</select><select id="kfKey" aria-label="New key">${L4.map(l=>`<option>${l}</option>`).join('')}</select><button class="btn" data-a="kfix">Apply</button>${Object.keys(S.keyFix).length?`<button class="btn" data-a="kreset">Undo key fixes (${Object.keys(S.keyFix).map(j=>ITEMS[j].id).join(', ')})</button>`:''}</div></div>`}
-function render(){const app=$('#app');try{const h=S.lv<0?'#map':'#level-'+S.lv;if(location.hash!==h)history.replaceState(null,'',h)}catch(e){}$('#srcChip').textContent=S.source==='class'&&S.classResp.length?'Our class · n = '+S.classResp.length:'Demo class · n = 120';$('#tL').textContent=S.teams.L;$('#tR').textContent=S.teams.R;$('#keyBtn').style.background=showKey?'#9A5B00':'';
+function render(){const app=$('#app');try{const h=S.lv<0?'#map':'#level-'+S.lv;if(location.hash!==h)history.replaceState(null,'',h)}catch(e){}$('#srcChip').textContent=S.source==='class'&&S.classResp.length?'Our class · n = '+S.classResp.length:'Demo class · n = 120';$('#tL').textContent=S.teams.L;$('#tR').textContent=S.teams.R;$('#keyBtn').classList.toggle('active',showKey);
 if(S.lv<0){document.documentElement.style.removeProperty('--pc');document.documentElement.style.removeProperty('--pcT');app.innerHTML=keyPanel()+mapView();return}
 const l=LV[S.lv],c=CLS[l.cls];document.documentElement.style.setProperty('--pc',c[0]);document.documentElement.style.setProperty('--pcT',c[1]);
 let body;try{body=l.body()}catch(e){body=`<p class="warn">This level could not draw: ${esc(e.message)}</p>`}
@@ -2772,7 +2829,7 @@ ${it}
 }`}
 
 /* ================= ACTIONS ================= */
-function fx(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#D29A2B','#0E7C7B','#6B45A3','#C1443A','#2E7D4F','#1F3864'];const P=[...Array(140)].map(()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,s:6+Math.random()*8,c:cols[Math.floor(Math.random()*6)],r:Math.random()*6}));let t=0;
+function fx(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#E99A2C','#127567','#6A4BC0','#C93A52','#8467E0','#FFB79A','#9ADBC6','#F4C27A'];const P=[...Array(140)].map(()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,s:6+Math.random()*8,c:cols[Math.floor(Math.random()*6)],r:Math.random()*6}));let t=0;
 const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++t<110)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)};step()}
 function saveFile(name,data,type){try{const b=new Blob([data],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Downloaded '+name)}catch(e){toast('Download is blocked here. Use Copy instead.')}}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Copy was blocked. Select the text and copy it by hand.')}}
